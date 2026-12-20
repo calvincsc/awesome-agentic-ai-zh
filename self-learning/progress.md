@@ -4,7 +4,7 @@
 
 | 日期 | 課 | 狀態 | 最佳分數 | 弱項 |
 |---|---|---|---|---|
-| 2026-12-20 | Lesson 1：AI-103 Domain 1 上半 — 揀 model 同 service | 完成 | 100% | 提早一日開課 |
+| 2026-12-20 | Lesson 1：AI-103 Domain 1 上半 — 揀 model 同 service | 完成 | 100% | Foundry Tools服務邊界、Vision vs Language、Content Understanding多模態抽取、PII偵測服務配對 |
 | 2026-12-21 | Lesson 2：Domain 1 下半 — Foundry 設定、監控、安全 | 未開始 | — |  |
 | 2026-12-22 | Lesson 3：Domain 2 上半 — Generative app 同 RAG | 未開始 | — |  |
 | 2026-12-23 | Lesson 4：Domain 2 下半 — Agents、multi-agent、observability | 未開始 | — |  |
