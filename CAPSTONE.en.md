@@ -17,7 +17,7 @@ After finishing a track, **build something yourself** — this file is not a tut
 
 ## Track A Capstone — CLI Power User
 
-**Prerequisites**: Stage 0–2 + A1 + A2 + Stage 5 + A3 have each passed their self-check (Stage 8 is a shared hub across both tracks — recommended, but it does not gate capstone entry; the Track A capstone focuses on the CLI workflow).
+**Prerequisites:** Stage 0–2 + A1 + A2 + Stage 5's Track A core 5.1–5.4 + A3 have each passed their self-check. Stage 5 sections 5.5–5.8 do not block entry. Stage 8 is recommended, but it does not block Capstone entry either; the Track A Capstone focuses on the CLI workflow.
 
 **Brief**: Assemble a CLI-agent workflow **you will reuse**, automating something you currently do by hand.
 
@@ -35,13 +35,17 @@ After finishing a track, **build something yourself** — this file is not a tut
 
 ### Track A scoring rubric (self-assessed, 4 levels)
 
+<div align="center" markdown="1">
+
 | Dimension | Not yet | Basic | Good | Excellent |
-|---|---|---|---|---|
+|:---|:---|:---|:---|:---|
 | Problem realism | Toy problem | Somewhat useful | Real, will reuse | Real, with a quantifiable metric (time saved / fewer errors etc.) |
 | Tool use | Plain chat only | Used a CLI agent | + MCP or self-written skill/command | Multi-component, with justified choices |
 | Reproducibility | Only runs for you | Steps incomplete | Others can run it from the README | One-click / fully automated with pre-checks |
 | Robustness | Crashes on any error | Risks mentioned | Handles 1 failure | Multiple failures have fallbacks |
 | Docs & reflection | None | Has a README | Clear README + reflection | Reflection points to a concrete next improvement |
+
+</div>
 
 ---
 
@@ -58,25 +62,29 @@ After finishing a track, **build something yourself** — this file is not a tut
 
 - Has tool use
 - Has one outward interface (CLI / API / chat — any one, mapping to Stage 8)
-- **Has explicit evaluation**: define ≥ 5 test cases yourself + measure a pass rate / qualitative assessment (this one is non-negotiable — the thing this curriculum most often skips is "verification")
+- **Has explicit evaluation**: version an Eval suite with at least 5 development cases + 3 frozen holdout cases; define success criteria, grader, trial count, and baseline, then report quantitative and qualitative results
 - **Failure-mode analysis**: write down under what conditions it breaks and how you'd know
 - An architecture sketch (a diagram or a paragraph describing components and data flow)
 
-**Deliverables**: a code repo + an architecture description + evaluation results (even just an N-cases / pass-rate table) + `README` + a reflection under 200 words (where the architecture call was wrong, what you'd do differently).
+**Deliverables**: a code repo + architecture description + Eval report (dataset version, development/holdout split, per-case results, trial count, baseline, and regression) + `README` + a reflection under 200 words.
 
 **Time**: 8–20 hours (not counting time spent learning the stages).
 
 ### Track B scoring rubric (self-assessed, 4 levels)
 
+<div align="center" markdown="1">
+
 | Dimension | Not yet | Basic | Good | Excellent |
-|---|---|---|---|---|
+|:---|:---|:---|:---|:---|
 | Problem definition | Vague | Has a goal | Clear scope, acceptance-checkable | Clear, and states why it's worth doing |
 | Architecture | No design | Just runs | Justified multi-agent / RAG choice | Can articulate the trade-offs |
 | Implementation correctness | Doesn't run | Main path runs | Handles edge cases | Stable and the code is readable |
-| **Evaluation rigor** | Not tested | Tried it a few times by hand | ≥5 cases + pass rate | Has a baseline comparison / a rerunnable regression |
+| **Evaluation rigor** | Not tested | Tried it a few times by hand | Versioned development/holdout cases, success criteria, and grader | Multiple trials, baseline comparison, rerunnable regression, and no holdout tuning |
 | Robustness & failure analysis | None | Risks mentioned | Concrete failure modes | Failures are detected + mitigated |
 | Interface & docs | None | Runs | Interface + clear README | Others can use it directly |
 | Reflection | None | One sentence | Concrete (names a specific problem in the architecture or component choice) | Points to an architecture-level next step |
+
+</div>
 
 ---
 

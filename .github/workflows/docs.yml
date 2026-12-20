@@ -1,5 +1,7 @@
 name: Site (mkdocs + mdBook) → GitHub Pages
 
+permissions: {}
+
 # SINGLE owner of the GitHub Pages deployment. GitHub Pages has exactly
 # one root per repo, so the mkdocs site (root /) and the mdBook (/book/)
 # MUST be built and published by ONE workflow — two workflows both
@@ -30,8 +32,10 @@ on:
       - 'requirements-docs.txt'
       - 'scripts/build-docs-tree.py'
       - 'scripts/build-mdbook.sh'
+      - 'scripts/build-mdbook-links.py'
       - 'scripts/mkdocs_hooks.py'
       - 'book.toml'
+      - 'book/intro.md'
       - '.github/workflows/docs.yml'
   workflow_dispatch:
 
@@ -46,10 +50,10 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Setup Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
 
@@ -62,6 +66,12 @@ jobs:
       - name: Build mkdocs site (→ _build/site, the Pages root)
         run: python -m mkdocs build
 
+      - name: Verify rendered image delivery
+        run: python scripts/check-image-delivery.py --site _build/site
+
+      - name: Verify rendered links, locale metadata, and public search
+        run: python scripts/check-rendered-site.py --site _build/site
+
       - name: Install mdBook
         run: |
           MDBOOK_VERSION="0.4.52"
@@ -69,13 +79,7 @@ jobs:
           chmod +x mdbook
           echo "$PWD" >> "$GITHUB_PATH"
 
-      - name: Build mdBook (subpath base-url → /book/)
-        # MDBOOK_OUTPUT__HTML__SITE_URL overrides book.toml's site-url
-        # (which is "/awesome-agentic-ai-zh/" for a root deploy) so every
-        # mdBook asset/link resolves under the /book/ subpath. No
-        # book.toml edit needed — env override is non-invasive.
-        env:
-          MDBOOK_OUTPUT__HTML__SITE_URL: /awesome-agentic-ai-zh/book/
+      - name: Build mdBook under /book/
         run: bash scripts/build-mdbook.sh
 
       - name: Merge mdBook into the mkdocs site under /book/
@@ -89,7 +93,7 @@ jobs:
           echo "merged: $(find _build/site/book -type f | wc -l) mdBook files under /book/"
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _build/site
 
@@ -106,4 +110,4 @@ jobs:
     steps:
       - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

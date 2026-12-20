@@ -1,0 +1,106 @@
+<div align="right">
+  <strong>繁體中文</strong> | <a href="./README.zh-Hans.md">简体中文</a> | <a href="./README.en.md">English</a>
+</div>
+
+# 練習 1：一個工具、一次完整來回
+
+對應 [Stage 3 — 工具使用與第一個 Agent Loop](../../../stages/03-tool-use-and-hello-agent.md) 練習 1。
+
+這題只做一件事：模型說「請呼叫 `get_weather`」，你的 Python 程式檢查參數、執行工具，再把結果交回模型。跑完後，你會親眼看到：
+
+`問題 → Tool Call → 程式檢查並執行 → Tool Result → 最後回答`
+
+**Tool Call** 是模型提出的工具請求。**Tool Result** 是你的程式執行後交回去的結果。模型提出請求，不代表它有權直接執行程式。
+
+## 第一個動作
+
+在專案最外層（放著 `stages` 和 `examples` 的資料夾）開啟終端機。貼上這三行，先用模擬的天氣資料跑一次測試。
+
+```powershell
+cd examples/stage-3/01-function-calling
+python -m pip install -r requirements.txt
+python test.py
+```
+
+看到 `all pass` 就表示測試通過。接下來選本機或雲端，在同一個視窗繼續。
+
+## Path A：Ollama（本機，API 費 `$0`）
+
+先打開 Ollama。如果它已經在執行，直接跳到下一段指令。
+
+需要手動啟動時，**另開一個終端機**執行 `ollama serve`。讓那個視窗保持開著。回到剛才跑測試的視窗，下載模型並執行範例。
+
+```powershell
+ollama pull qwen2.5:3b
+python starter.py
+```
+
+天氣工具固定回傳 26°C，方便你核對結果。最後看到 `Stage 3 Exercise 1 Ollama check passed`，就表示模型這次有請程式呼叫天氣工具。
+
+這條路使用 OpenAI Python SDK 連到 `http://localhost:11434/v1`，資料不會送到 OpenAI 雲端。
+
+## Path B：Anthropic（需要 API key）
+
+在剛才跑測試的視窗貼上指令。如果你直接跳到這裡，先完成上面的「第一個動作」。
+
+```powershell
+$env:ANTHROPIC_API_KEY = "你的-key"
+python starter_anthropic.py
+```
+
+程式預設使用固定版本 `claude-haiku-4-5-20251001`，避免模型 alias 日後移動時，教學結果悄悄改變。
+
+**預算提醒**：每次正式執行先保留 `$0.05` 上限。實際費用依 token 數計算：
+
+`輸入 token × $1 / 1,000,000 + 輸出 token × $5 / 1,000,000`
+
+Tool Use 還會加入系統提示 token；不要把沒有 token 假設的小數寫成保證價格。價格查核日：`2026-08-27`。
+
+<details markdown="1">
+<summary>macOS／Linux 指令</summary>
+
+```bash
+export ANTHROPIC_API_KEY="你的-key"
+python starter_anthropic.py
+```
+
+</details>
+
+## 不花錢的自我檢查
+
+這兩個測試使用假的模型回應，不連 Ollama，也不呼叫 Anthropic API：
+
+```powershell
+python test.py
+python test_anthropic.py
+```
+
+你應該看到兩次 `all pass`。測試也會故意送入壞 JSON、多餘欄位與不存在的工具，確認程式會先擋下來。
+
+## 你正在保護什麼
+
+- **Allowlist**：只有 `get_weather` 可以執行；模型亂說別的工具名稱也不行。
+- **參數驗證**：`city` 不能是空字串，`unit` 只能是 `celsius`，多餘欄位也會被拒絕。
+- **結果配對**：每個結果都帶回原本的 `tool_call_id` 或 `tool_use_id`。
+- **錯誤標記**：Anthropic 路徑失敗時會加上 `is_error: true`，讓模型知道這不是正常結果。
+
+## 完成條件
+
+- [ ] Path A 或 Path B 至少成功跑一次。
+- [ ] 兩個離線測試都顯示 `all pass`。
+- [ ] 你能用自己的話說出「模型只提出請求，程式才真正執行」。
+- [ ] 你能指出程式在哪裡檢查工具名稱與參數。
+
+## 官方參考
+
+- [OpenAI Function Calling](https://developers.openai.com/api/docs/guides/function-calling)
+- [Anthropic：How tool use works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works)
+- [Anthropic：Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)
+- [Ollama OpenAI compatibility](https://docs.ollama.com/api/openai-compatibility)
+
+文件與 SDK 查核日：`2026-08-27`。
+
+> 📚 **想看完整章節？** 這裡只教第一個最小迴圈。接著讀：
+> - [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents)：章節式中文 Agent 課程；把這題當成 tool calling 的起點。
+> - [Anthropic Tool Use Cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/tool_use)：從單一工具走到多工具的官方 notebook。
+> - [Stage 3 精選 Projects](../../../stages/03-tool-use-and-hello-agent.md#-精選-projects)：回到學習地圖挑下一個資源。

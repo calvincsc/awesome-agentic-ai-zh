@@ -2,207 +2,280 @@
 
 > [繁體中文](./for-researcher.md) | [简体中文](./for-researcher.zh-Hans.md) | **English**
 
-> 🚀 **Computational researchers** (can run Python scripts, have an API key, and can use git) can jump into the advanced path directly. **Non-programming researchers** (humanities/social sciences, clinical research, literature-first work) can start with literature Q&A (NotebookLM) and Zotero AI tools, then read [`resources/setup-guide.en.md` A-C](../resources/setup-guide.en.md) when needed.
+[← Back to the main route](../README.en.md)
 
-> [← Back to main path README](../README.en.md) · Continue here after **Track A's A3** or **Track B's Stage 7**. Apply agentic AI to research workflows.
+<!-- freshness: canonical=branches/for-researcher.md; verified_on=2026-08-29; scope=research-tools,citations,privacy,reproducibility,project-status; max_age_days=90 -->
 
-## Use Cases
+<a id="use-cases"></a>
 
-Research days break into stages, and AI plays a different role at each stage. Use this table to orient yourself:
+## 📌 What this path helps you do
 
-| Stage | Common pain point | How AI helps | Recommended tools (light to heavy) |
-|---|---|---|---|
-| **Literature exploration** | You do not know the classic papers in a field | Recommendations + summaries + comparison | NotebookLM → paper-qa → gpt-researcher |
-| **Close reading** | You lose the thread halfway through a PDF / miss the claim | Extract claims, figures, citations, and notes | Zotero + zotero-gpt → zotero-skills |
-| **Research design** | The RQ is fuzzy, or the method choice is unclear | Clarifying dialogue and trade-off mapping | Claude.ai chat → ai-research-skills |
-| **Experiments / coding** | Boilerplate repeats and plotting eats time | Write / edit code and batch refactor | Claude Code → codex-delegate |
-| **Manuscript writing** | Drafts stall or sentences do not land | Outline → paragraphs → polishing | Claude.ai → Gemini CLI (long drafts) |
-| **Revision / submission** | Journal requirements are easy to miss | banned-word / figure-text / submission checklist | academic-writing-skills |
-| **Cross-paper synthesis** | Five papers need to talk to each other and context explodes | Read 1M tokens at once and organize the synthesis | Gemini CLI |
+**Can I cite this number?**
 
-> 💡 **Computational vs non-programming researchers**: the recommended tools run from light to heavy. Non-programming researchers can usually stop at the **first** tool in each row; computational researchers should move right only when they need automation.
+Your review is due tomorrow. AI finds two papers and writes this.
 
-## Curated Projects
+> ⚠️ Unverified draft — “AI answers only 51.5% of questions correctly.”
 
-> 💡 **Want to wire Claude Code into NotebookLM, Obsidian, Notion, Excel, PDF, Excalidraw, and other research tools?** 81+ integrations in [`resources/mcp-skills-catalog.en.md`](../resources/mcp-skills-catalog.en.md) (grouped by use case). The section below keeps research-specific tools and marketplaces.
+The number is real. What did the authors count?
 
-### Research Workflow Marketplaces
+[Search](#research-question) · [Take notes](#research-notes) · [Check a fact](#research-check)
 
-#### [flonat/claude-research](https://github.com/flonat/claude-research) ⭐⭐⭐
+![Find papers, verify details, take notes and check the evidence before writing.](../resources/diagrams/research-citation.en.png)
 
-Claude Code infrastructure for PhD researchers — skills, agents, hooks, rules for academic workflows. Strong LaTeX/bibliography focus.
+Flag missing papers. Revise or remove unsupported statements.
 
----
+## 🎯 Learning goals
 
-### Literature RAG / Q&A
+1. Verify two papers in a browser.
+2. Record methods, findings and locations.
+3. Explain 51.5% in a paragraph with citations.
+4. Turn a difference into a testable question.
 
-#### [Future-House/paper-qa](https://github.com/Future-House/paper-qa) ⭐⭐⭐⭐⭐
+## 🧩 Eight core terms
 
-| Field | Value |
+- **Source**: original material such as a paper, dataset or lab record.
+- **Claim**: a statement you can check against evidence.
+- **Citation**: a pointer to evidence you still need to check.
+- **Source Verification**: compare your words with the original and its limits.
+- **Literature RAG**: retrieve permitted passages for a model to answer from.
+- **Reproducibility**: others can repeat your steps with the same data and settings.
+- **Private Data**: material you cannot freely share, such as unpublished drafts.
+- **Human Review**: a person checks the work and takes responsibility.
+
+<a id="research-question"></a>
+
+## 🔎 From an interest to a research question
+
+### 1. Find two papers
+
+Start with the two free papers in the table below. Who checks the evidence in each?
+
+| Paper | Who checks the evidence? |
 |---|---|
-| Stars | ★ 8.9k+ |
-| License | Apache-2.0 |
+| [Liu](https://aclanthology.org/2023.findings-emnlp.467/) | People check each statement (§2.3–2.4). See §4.2 for results. |
+| [Gao](https://aclanthology.org/2023.emnlp-main.398/) | A model compares sentences with cited passages ([§3.3](https://aclanthology.org/2023.emnlp-main.398.pdf#page=4)). |
 
-**What it teaches**: PDF Q&A designed for **citation-grounded Q&A** — every answer includes sentence-level citations to reduce hallucination risk. Actual accuracy depends on document type; use the official benchmarks / papers as the reference.
+### 2. Check the record
 
-**Best for**: Researchers writing literature reviews who need "every answer must be traceable to its source." More rigorous than generic RAG.
+A **bibliographic record** lists a title, authors and year. A **Digital Object Identifier (DOI)** identifies a work. Look up `10.18653/v1/2023.findings-emnlp.467` in [Crossref](https://search.crossref.org/). Match the title, first author (Nelson Liu) and year (2023) to the publisher’s page. No DOI? Search by title and author.
 
----
+<a id="research-notes"></a>
 
-#### [assafelovic/gpt-researcher](https://github.com/assafelovic/gpt-researcher) ⭐⭐⭐⭐
+### 3. Take notes
 
-| Field | Value |
+Read beyond the abstract. Mark details you can't check as unverified.
+
+A **Skill** gives an assistant repeatable steps. Try the maintainer’s [AI Research Skills and Zotero Skills](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit). Use `zotero-skills` to find saved papers.
+
+Check licenses and tool terms before sharing. Keep private data in approved systems. Use `paper-summarize` per paper or paste this into a regular chat tool with permitted excerpts.
+
+```text
+Use only my passages.
+Make separate notes
+for Liu and Gao.
+What did they ask?
+Who checked and how?
+Results and limits?
+What does each number
+measure? Name the
+section or table.
+Mark gaps unverified.
+```
+
+Compare notes side by side or with `literature-triage-matrix`. Trace each result to the paper.
+
+<a id="research-check"></a>
+
+### 4. Check the number
+
+Find `51.5%` in [Liu et al., §4.2](https://aclanthology.org/2023.findings-emnlp.467.pdf#page=7). **They checked individual statements.** One answer can contain ten.
+
+Give Google Antigravity’s [Citation Checker](https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/) your draft, reference and paper. A reference alone can’t show how you used a number.
+
+<details markdown="1">
+<summary>Optional prompts for finding papers and checking a draft</summary>
+
+To find your own papers, try this in [Undermind](https://www.undermind.ai/) or an AI assistant with search.
+
+```text
+Find two studies on
+whether citations
+support AI claims.
+One should use people,
+one a model.
+Give titles, authors,
+years, source links
+and reasons to choose
+each. Note any gaps.
+```
+
+If you use Google Antigravity, you can install **Scientific Literature** from the [Science shelf](https://antigravity.google/use-cases/science/). Give **Paper Finder** a title or DOI to look for an open copy.
+
+Attach the reference and text you may share, then paste this.
+
+```text
+Draft (Liu et al.,
+2023): “AI answers
+only 51.5% of questions
+correctly.”
+Check the reference,
+then the paper.
+Which section gives
+this figure? What
+does it measure?
+Which words need work?
+If you can't read it,
+mark it unverified.
+```
+
+<small>Google Antigravity Scientific Literature setup and usage checked · 2026-12-14 UTC</small>
+
+</details>
+
+### 5. Write one paragraph
+
+**Sample literature review**
+
+> Liu et al. (2023) asked people to check four generative search engines. On average, citations fully supported 51.5% of statements. Gao et al. (2023) used a model to compare sentences with cited passages.
+
+The percentage applies to those four systems. It tells us nothing about overall AI accuracy today.
+
+<a id="want-help-organizing-your-notes"></a>
+
+### What would you test next?
+
+**Research question** for a future experiment
+
+> Give a person and a model the same 10 statements and passages. Ask each to judge support independently. Where do they agree or differ?
+
+Check for prior work. Use `gap-to-topic` to find open questions and `research-design-helper` to plan a test.
+
+Connect the steps in [A3](../tracks/cli/A3-cli-production.en.md) or [Stage 7](../stages/07-multi-agent-production.en.md).
+
+<a id="literature-rag--qa"></a>
+## 🛠 First exercise: verify three answers about one paper
+
+Try this yourself or [revisit the two studies](#research-question).
+
+Before uploading, confirm that the **license or copyright** and the **tool's terms** allow it. Public access is not permission to upload a paper to another service.
+
+Try [Attention Is All You Need](https://arxiv.org/abs/1706.03762). Add the paper to the tool and paste this prompt.
+
+```text
+Use only this paper.
+Give a citation and
+the original sentence
+for each answer.
+Without evidence,
+write “unsupported.”
+Separate the authors'
+claims from your own
+inferences.
+
+1. What problem do
+   the authors tackle?
+2. What are the main
+   parts of the method?
+3. Which experiments
+   support the results?
+   What limits do the
+   authors mention?
+```
+
+Open each citation. Check the numbers, datasets, and scope against the paper. Mark any claim the paper does not back up as **unsupported**.
+
+<a id="tier-recommendations"></a>
+## 📚 Choose an entry point
+<div class="reader-route-table" role="region" tabindex="0" aria-label="Research entry point comparison">
+<table align="center">
+<thead>
+<tr>
+<th scope="col" align="left">What you want</th>
+<th scope="col" align="left" width="340">Start with</th>
+<th scope="col" align="left">Why</th>
+<th scope="col" align="left">Rating</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">Ask about one paper in a browser</td>
+<td align="left"><a href="https://notebooklm.google.com/">Gemini Notebook</a> (formerly NotebookLM)</td>
+<td align="left">Return from source uploads to citations</td>
+<td align="left">⭐⭐⭐⭐⭐</td>
+</tr>
+<tr>
+<td align="left">Organize your literature library</td>
+<td align="left"><a href="https://www.zotero.org/">Zotero</a></td>
+<td align="left">Organize PDFs, authors, years, and notes first</td>
+<td align="left">⭐⭐⭐⭐⭐</td>
+</tr>
+<tr>
+<td align="left">Build rerunnable literature RAG in Python</td>
+<td align="left"><a href="https://github.com/Future-House/paper-qa">PaperQA2</a></td>
+<td align="left">Science-document and citation-centered workflow</td>
+<td align="left">⭐⭐⭐⭐⭐</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+Gemini Notebook is Google’s current name for NotebookLM as of 2026-07-16; the old name remains for recognition. A citation is an entry point for checking, not a guarantee.
+
+<a id="required-reading"></a>
+## 📖 Required reading
+Read in order. The first two prevent treating citations as guarantees; the next four help preserve sources, code, data, and results:
+1. [Gemini Notebook citation help](https://support.google.com/gemininotebook/answer/16179559): open citations and read context.
+2. [Gemini Notebook privacy and terms](https://support.google.com/gemininotebook/answer/17004255): understand data handling before upload.
+3. [Zotero quick start](https://www.zotero.org/support/quick_start_guide): organize authors, years, PDFs, and notes.
+4. [PaperQA2 README](https://github.com/Future-House/paper-qa): connect literature RAG answers to documents.
+5. [DVC command reference](https://doc.dvc.org/command-reference): version data and rerunnable pipelines with Git.
+6. [Zenodo quickstart](https://help.zenodo.org/docs/get-started/quickstart/): preserve publishable data, code, or materials in a citable version.
+
+<a id="curated-projects"></a><a id="outline--writing"></a><a id="citation-manager-integrations"></a>
+## ⭐ Curated research tools and projects
+<small>Tool names, licenses, and repository status were checked against official pages and the GitHub API on 2026-08-29 UTC. Ratings are editorial ratings for this map, not GitHub stars or rankings.</small>
+
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Resources by category, use and limits">
+<table align="center"><thead><tr><th scope="col">Group</th><th scope="col">Project / document</th><th scope="col">Rating</th><th scope="col">Use</th><th scope="col">Limits</th></tr></thead>
+<tbody><tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">Start and organize</th><td><div data-field="entry"><strong><a href="https://notebooklm.google.com/">Gemini Notebook (formerly NotebookLM)</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Source-grounded Q&A and citations</div></td><td><div data-field="status">Available; cloud service</div><div data-field="limits">Check every citation; review policy before private data</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://www.zotero.org/">Zotero</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Manage PDFs, metadata, notes, and citations</div></td><td><div data-field="status">Available; desktop / web</div><div data-field="limits">Manages sources; does not judge research quality</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/Future-House/paper-qa">paper-qa</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Build citation-grounded literature RAG in Python</div></td><td><div data-field="status">Active; Apache-2.0</div><div data-field="limits">Configure model and sources; evaluate quality yourself</div></td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Explore and write</th><td><div data-field="entry"><strong><a href="https://github.com/assafelovic/gpt-researcher">gpt-researcher</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Multi-source search and research briefs</div></td><td><div data-field="status">Active; Apache-2.0</div><div data-field="limits">Find candidate sources; not the final citation judge</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/stanford-oval/storm">storm</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Organize viewpoints, outlines, and long-form writing</div></td><td><div data-field="status">Usable; MIT; slower updates</div><div data-field="limits">Check dependencies and sources before use</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/kaixindelele/ChatPaper">ChatPaper</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Chinese paper summaries, translation, and writing support</div></td><td><div data-field="status">Usable; CC BY-NC-ND 4.0</div><div data-field="limits">Noncommercial, no-derivatives license; not a general open-source license</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/MuiseDestiny/zotero-gpt">zotero-gpt</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Interact with literature in Zotero</div></td><td><div data-field="status">Usable; AGPL-3.0</div><div data-field="limits">Maintain plugin and model settings separately</div></td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="5" align="center" valign="middle" width="80">Repeatable research and evidence</th><td><div data-field="entry"><strong><a href="https://github.com/asreview/asreview">asreview</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Active-learning support for systematic-review screening</div></td><td><div data-field="status">Active; Apache-2.0</div><div data-field="limits">Ranking saves time; human screening still decides inclusion and keeps the record</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/treeverse/dvc">dvc</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Keep data versions, models, and pipelines rerunnable</div></td><td><div data-field="status">Active; Apache-2.0</div><div data-field="limits">Needs Git and storage; versions do not prove conclusions</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/mlflow/mlflow">mlflow</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Track parameters, metrics, data, and artifacts across runs</div></td><td><div data-field="status">Active; Apache-2.0</div><div data-field="limits">Tracking does not make an experiment valid; keep secrets and participant data out</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://zenodo.org/">Zenodo</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use">Publish data, code, and materials with a DOI</div></td><td><div data-field="status">Available; cloud service</div><div data-field="limits">Metadata is public; de-identify private data under institutional rules</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/jupyterhub/repo2docker">repo2docker</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">Rebuild a runnable environment from repository settings</div></td><td><div data-field="status">Active; BSD-3-Clause</div><div data-field="limits">A container preserves the environment; also preserve data, hardware needs, and external services</div></td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Research automation</th><td><div data-field="entry"><strong><a href="https://github.com/flonat/flonat-research">flonat-research</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">Research skills, agents, hooks, and LaTeX workflows</div></td><td><div data-field="status">Active; MIT</div><div data-field="limits">Infrastructure example, not universal for every field</div></td></tr><tr><td><div data-field="entry"><strong><a href="https://github.com/SakanaAI/AI-Scientist-v2">AI-Scientist-v2</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use">End-to-end multi-agent research experiments</div></td><td><div data-field="status">Research reference; custom source-code license</div><div data-field="limits">License requires disclosure of machine-generated manuscripts; authors remain responsible</div></td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">History</th><td><div data-field="entry"><strong><a href="https://github.com/langchain-ai/open_deep_research">open_deep_research</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="use">Study early deep-research agent architecture</div></td><td><div data-field="status">Archived; MIT; historical reference</div><div data-field="limits">Not a current default</div></td></tr></tbody></table>
+</div>
+
+## ✅ Completion check and next stop
+- [ ] I can explain what 51.5% measures and point to the passage.
+- [ ] I compared two papers in a table and wrote one testable research question.
+- [ ] I checked each of the three answers against the cited original text.
+- [ ] I found an example supported by the original or marked unsupported.
+- [ ] I did not upload unapproved Private Data.
+- [ ] I saved sources, questions, tool name, date, and my judgment.
+
+Next: use [Stage 6](../stages/06-memory-rag.en.md) for literature RAG; [Stage 7](../stages/07-multi-agent-production.en.md) to learn evaluation and human approval before sending; and the [MCP / Skills catalog](../resources/mcp-skills-catalog.en.md) for external tools.
+
+<details markdown="1"><summary>⏱ Expand: time, accounts, cost, and data safety</summary>
+The first exercise takes about 20–40 minutes. For Private Data, pause and confirm IRB, institutional policy, contracts, data-owner consent, and tool terms. [Gemini Notebook privacy guidance](https://support.google.com/gemininotebook/answer/17004255) says general content is not directly used to train foundation models unless feedback is provided, and feedback may be reviewed by people; this does not automatically approve research uploads. Plans, quotas, and account rules change, so check official pages rather than preserving fixed prices.
+</details>
+<a id="research-workflow-marketplaces"></a><a id="multi-llm-research-stack-maintainer-setup"></a><a id="multi-agent-for-research"></a><a id="workflows-to-master"></a>
+<details markdown="1"><summary>🧪 Expand: turn one-paper practice into a rerunnable workflow</summary>
+### Literature inbox
+Save DOI, URL, authors, year, and acquisition date; let tools summarize while linking each claim to the original; humans decide read, exclude, or verify and record why.
+### Cross-paper synthesis
+Ask what each paper says before comparing agreement, conflict, and conditions. Do not ask for a complete story before finding citations.
+### Code and experiments
+Save data versions, environment, seed, prompt, model/tool versions, outputs, and human edits. Rerunning does not prove correctness, but missing records hide errors.
+### Before submission
+Check every claim, citation, table, figure, program, and journal rule. Authors make the final judgment and disclose use under journal policy.
+</details>
+<details markdown="1"><summary>🧯 Expand: common errors, alternatives, and troubleshooting</summary>
+| Problem | What to do first |
 |---|---|
-| Stars | ★ 28k+ |
-| License | Apache-2.0 |
+| Citation does not support the answer | Mark unsupported, narrow the question, and do not force a related citation |
+| Tool cannot read a scanned PDF | OCR first, then spot-check pages and formulas |
+| Conclusions from papers are mixed | Require paper name and page/paragraph for each claim before synthesis |
+| Data cannot go to the cloud | Use an institutional environment; consider the local RAG route in [Stage 6](../stages/06-memory-rag.en.md) |
+| Automation is too complex | Return to one paper, three questions, and one-by-one checking |
 
-**What it teaches**: Autonomous deep-research agent — planner + multi-source crawl + report synthesis. Give it a research topic, get a markdown / PDF brief out.
-
-**Best for**: Researchers who need to quickly scope new topics and produce research briefs.
-
----
-
-### Outline & Writing
-
-#### [stanford-oval/storm](https://github.com/stanford-oval/storm) ⭐⭐⭐⭐
-
-| Field | Value |
-|---|---|
-| Stars | ★ 30k+ |
-| License | MIT |
-
-**What it teaches**: Multi-perspective outline-then-write pipeline — plain-language version: (1) simulate different perspectives asking questions, (2) organize those questions into an outline, then (3) generate a Wikipedia-style draft. From Stanford OVAL.
-
-**Best for**: Learning **outline-driven writing**. Great for producing topic briefs from scratch; the closest open-source analog to NotebookLM's structured report flow.
-
-**Notes**: Last push was over 6 months ago — verify the latest commit date before relying on it.
-
----
-
-#### [kaixindelele/ChatPaper](https://github.com/kaixindelele/ChatPaper) ⭐⭐⭐⭐⭐ (Chinese readers)
-
-| Field | Value |
-|---|---|
-| Language | Chinese + Python |
-| Stars | ★ 19k+ |
-| License | NOASSERTION (custom non-commercial) |
-
-**What it teaches**: Full arXiv workflow for Chinese researchers — paper summary + translation + polishing + review-response generation. Maintained by a Chinese team; defaults are friendly to Chinese-language workflows.
-
-**Best for**: Chinese graduate students looking for a Chinese-friendly entry-level paper workflow tool.
-
-**Notes**: License is custom non-commercial — read the original terms before any use; common practice is research / personal use, but you should verify the terms yourself.
-
----
-
-### Citation Manager Integrations
-
-#### [MuiseDestiny/zotero-gpt](https://github.com/MuiseDestiny/zotero-gpt) ⭐⭐⭐⭐
-
-| Field | Value |
-|---|---|
-| Stars | ★ 7k+ |
-| License | AGPL-3.0 |
-
-**What it teaches**: A Zotero LLM plugin — chat with your library, summarize selections, generate inline notes.
-
-**Best for**: Heavy Zotero users who want AI inside their reading workflow without switching tools.
-
-**Notes**: AGPL-3.0 license (copyleft) — derivative products that ship modifications must follow the terms.
-
----
-
-### Multi-LLM Research Stack (Maintainer Setup)
-
-Some research tasks only need Claude (dialogue, design, review). Others waste Claude tokens (large code refactors, long-form drafts). The maintainer's actual setup is **Claude as planner / reviewer, Codex for code, and Gemini for long drafts**. Use this table to decide which model to use when:
-
-| Task type | Example | LLM to use | Why |
-|---|---|---|---|
-| Research design / hypothesis discussion | "Should this RQ use logistic vs survival?" | Claude.ai chat | Collaborative dialogue and context memory |
-| Writing / editing code | "Add logging to 50 simulation scripts" | codex-delegate | Fast mechanical edits without burning Claude tokens |
-| Long-form drafting (Chinese / English) | "Draft an 8-page paper section" | Gemini CLI | 1M context and strong long-form prose |
-| Second opinion | "Ask Gemini to review my discussion section" | Gemini CLI | LLM-vs-LLM comparison makes Claude's own biases easier to spot |
-| Pre-submission audit | "Run banned-word + figure-text checklist" | academic-writing-skills | Structured audit instead of ad hoc LLM judgment |
-
-#### Maintainer's 6 self-used research skills
-
-> ⚠️ **Disclosure**: The following 6 tools are research skills used day to day by the maintainer [@WenyuChiou](https://github.com/WenyuChiou) (Lehigh CEE PhD candidate) and published for people with similar needs. **They have not been independently evaluated by third parties**. Best fit: PhD dissertation writing and cross-paper literature organization. They may not fit your field. Full entries are in [`resources/mcp-skills-catalog.en.md` 13 + 14](../resources/mcp-skills-catalog.en.md#13-research-workflow-skills-academic--paper--lit).
-
-| Tool | Best for stage | One-liner |
-|---|---|---|
-| **[ai-research-skills](https://github.com/WenyuChiou/ai-research-skills)** ⭐⭐⭐⭐⭐ | Full pipeline | 14 research skills packaged as a 5-plugin marketplace; one command installs the set |
-| **[research-hub](https://github.com/WenyuChiou/research-hub)** ⭐⭐⭐⭐ | Literature organization | Zotero + Obsidian + NotebookLM workspace with CLI / MCP / REST / dashboard interfaces |
-| **[zotero-skills](https://github.com/WenyuChiou/zotero-skills)** ⭐⭐⭐⭐ | Reference management | Zotero CLI skill for search / add / classify / tag; complements zotero-gpt, which chats inside Zotero while this operates from outside |
-| **[academic-writing-skills](https://github.com/WenyuChiou/academic-writing-skills)** ⭐⭐⭐ | Pre-submission | banned-word audit, figure-text coupling, and submission checklist; per-paper journal_format / style_overrides customization |
-| **[codex-delegate](https://github.com/WenyuChiou/codex-delegate)** ⭐⭐⭐⭐⭐ | Coding | Standard Claude planner + Codex executor skill for batch refactor / boilerplate / migration work |
-| **[gemini-delegate-skill](https://github.com/WenyuChiou/gemini-delegate-skill)** ⭐⭐⭐ (⚠️ archived) | Long drafts / synthesis | Claude planner + Gemini for 1M-context long-form writing / CJK / second opinions. **⚠️ Repo archived 2026-07** — the workflow still works directly via [Gemini CLI](https://github.com/google-gemini/gemini-cli) |
-
----
-
-### Multi-Agent for Research
-
-#### [langchain-ai/open_deep_research](https://github.com/langchain-ai/open_deep_research) ⭐⭐⭐⭐⭐
-
-| Field | Value |
-|---|---|
-| Stars | ★ 12k+ |
-| License | MIT |
-
-**What it teaches**: Open-source Deep Research — supports both single-agent and supervisor + multi-researcher architectures (the multi-agent path currently lives in `src/legacy/`), parallel search, citation-grounded report synthesis. A solid reference for "LLM agent that auto-produces a cited brief."
-
-**Best for**: Researchers building "agent auto-generates a cited brief" workflows. A solid open-source pick when you want a maintained reference implementation.
-
-**Notes**: Depends on LangGraph + search tools (API key required).
-
----
-
-#### [SakanaAI/AI-Scientist-v2](https://github.com/SakanaAI/AI-Scientist-v2) ⭐⭐⭐⭐
-
-| Field | Value |
-|---|---|
-| Stars | ★ 6.9k+ |
-| License | The AI Scientist Source Code License (source-available, non-commercial + manuscript-disclosure clause) |
-
-**What it teaches**: End-to-end multi-agent science loop: ideate → code → experiment → write → peer-review. Sakana AI's research implementation of "AI writes a full ML paper."
-
-**Best for**: Researchers who want to see "what does a swarm of agents running a full research lifecycle look like." Architecture reference, not a production tool.
-
-**Notes**: Outputs are demo-level (not field-ready), ML/CS-domain bias. License is a custom source-available term (with a manuscript-disclosure clause) — read the LICENSE file before use.
-
----
-
-> Still missing: actively-maintained peer-review automation, conference-review pipelines. If you've built or know of one, please open a PR.
-
-## Required Reading
-
-1. [The Effortless Academic — Claude Code beginner guides](https://effortlessacademic.com/claude-code-and-cowork-for-academics-beginner-guide-part-1/)
-2. [Pedro Sant'Anna — Researcher setup guide](https://paulgp.substack.com/p/getting-started-with-claude-code)
-
-## Workflows to Master
-
-The biggest mistake researchers make with AI is opening ChatGPT only when they get stuck. The key is making AI a daily tool by setting a cadence. The 7 workflows below are ordered by usage frequency and are routines the maintainer actually runs, not hypotheticals.
-
-| Frequency | Workflow | How to run it (≤ 3 steps) | Recommended tools | Best for |
-|---|---|---|---|---|
-| **Daily** | Literature inbox triage | (1) Put yesterday's papers into paper-qa<br>(2) Extract claims + a 4-5 line summary<br>(3) Move notes into Zotero / Obsidian | paper-qa + zotero-gpt | All researchers |
-| **Daily** | Writing sprint (25 min) | (1) Give one paragraph to Claude.ai<br>(2) Run banned-word + figure-text audit<br>(3) Merge the revision into the main draft | Claude.ai + academic-writing-skills | Paper-writing stage |
-| **Weekly** | Cross-paper synthesis | (1) Feed 5-10 PDFs to Gemini<br>(2) Ask where the papers disagree<br>(3) Turn the answer into a 1-page brief | Gemini CLI (1M context) | Computational researchers |
-| **Weekly** | Zotero cleanup | (1) Mark unread / read<br>(2) Retag items<br>(3) Pull out PDFs that should be archived | zotero-skills or zotero-gpt | All researchers |
-| **Monthly** | Research progress brief | (1) Pull recent notes from Obsidian + Zotero + NotebookLM<br>(2) Summarize 5 progress points<br>(3) Send to your advisor | research-hub | People using all 3 tools |
-| **Per paper** | Final pre-submission audit | (1) banned-word audit<br>(2) figure-text coupling check<br>(3) submission checklist | academic-writing-skills | Final week before submission |
-| **Per paper** | Multi-agent peer review | (1) Claude reviews logic / argument<br>(2) Codex checks code / table numbers<br>(3) Gemini reviews prose / clarity | codex-delegate + Gemini CLI | Pre-submission second opinion |
-
-> 💡 **Starter playbook**: run the daily inbox triage and writing sprint for one month first. Add advanced workflows only after the habit sticks.
-
-## Tier Recommendations
-
-Researchers do not need to install Claude Code on day one. This is the recommended progression:
-
-| Tier | Tools | Best for | Learning cost |
-|---|---|---|---|
-| **Tier 0** | Claude.ai web + NotebookLM | Non-programming researchers, humanities / social sciences, clinical research | 0 (browser skills are enough) |
-| **Tier 1** | Claude Desktop + Zotero MCP / Obsidian MCP | Researchers already using Zotero / Obsidian | Half-day setup |
-| **Tier 2** | Claude Code + ai-research-skills | Computational researchers who mostly write / edit code | 1-2 days to get started |
-| **Tier 3** | Claude Code + codex-delegate + Gemini CLI + research-hub | People building a multi-LLM research pipeline across multiple tools | 1 week setup + ongoing tuning |
-
-**Most researchers can stop at Tier 1-2**. Tier 3 is worth it only when you have a lot of repeated workflows, such as running the same paper synthesis every week.
+No tool replaces IRB, data governance, author responsibility, or domain expertise.
+</details>

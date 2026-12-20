@@ -2,178 +2,250 @@
 
 > [繁體中文](./for-everyday-users.md) | **简体中文** | [English](./for-everyday-users.en.md)
 
-> 🚀 **日常用户可直接从 Tier 0 开始**（网页 / 手机 App）、**不需要任何 setup**。只有当你想跑本地 LLM（Tier 3）或用 CLI 自动化（Tier 2）时，才需要看 [`resources/setup-guide.zh-Hans.md` A-C](../resources/setup-guide.zh-Hans.md)（30 分钟从零装好）。
+> [← 回到主路线](../README.zh-Hans.md) · 你不必先学会写程序，也不必走完整条主线。
 
-> [← 回主路线 README](../README.zh-Hans.md) · 你**不一定要走完主干**才能从这里开始——这条分支是给“**只想 USE AI、不一定要 BUILD agent**”的人。
+<!-- freshness: canonical=branches/for-everyday-users.md; verified_on=2026-08-29; scope=chat-apps,connectors,cli-agents,local-runtimes,privacy,project-status; max_age_days=90 -->
 
-## 使用场景（生活场景 × AI 怎么帮）
+<a id="使用场景生活场景--ai-怎么帮"></a>
+## 📌 这条路帮你做什么
 
-下表把日常用户一天会遇到的 7 个场景拆开——多数场景在网页版（Tier 0）就能搞定：
+这条路教你把 AI 当成“先帮忙写草稿的助手”。你先给它材料和要求，它先做一版；最后仍由你对照原文、修正并决定要不要使用。
 
-| 场景 | 你常遇到的痛点 | AI 能帮的部分 | 推荐工具 |
-|---|---|---|---|
-| **写 email / cover letter** | 卡在“该怎么开头” | 起草 + 改语气 + 多版本对比 | Claude.ai / ChatGPT |
-| **学新技能** | 教材太正式、没人问问题 | 个性化 tutor、可随时打断问 | Claude.ai / ChatGPT |
-| **练语言** | 没对话对象、不知道语法错哪 | 语音对话、即时纠错 | ChatGPT Voice / Gemini |
-| **查资料 / 比较** | 不知道该信哪个来源 | 多源搜索 + 附引用 | Perplexity |
-| **整理生活流程** | 食谱 / 行程 / 待办清单散落 | 整合 + 结构化 | Claude.ai / ChatGPT |
-| **批量整理文件** | 100 个 PDF / 图片不知道怎么分 | 重命名 + 分类 + 摘要 | Claude Desktop / Claude Code |
-| **隐私敏感 chat** | 医疗 / 法律 / 财务笔记不想送云 | 本地跑 LLM | Ollama + qwen2.5 |
+你可以直接从第一个练习开始。不要先放真实姓名、密码、病历、合约或公司机密。
 
-> 💡 **不要被催着升级**：前 5 个场景都可以停在 Tier 0（网页版）。只有要“重复跑同一个流程”或“数据绝对不能送云”才需要 Tier 1-3。
+## 🎯 学习目标
 
-## 起步：你应该从哪一层进入？
+完成这一页后，你可以：
 
-按“**动手意愿**”分 4 层，从低到高：
+1. 把要做的事、可用材料和输出格式说清楚。
+2. 分清聊天界面、**App／Connector**、**CLI Agent** 与本地模型运行环境。
+3. 在连接账号、开放文件或执行命令前先看权限。
+4. 对照 **Source** 检查 AI 草稿，不把流畅文字当成正确答案。
 
+## 🧩 九个核心词
+
+- **Prompt（提示）**：你交给 AI 的要求。像写一张工作小纸条，要说要做什么、可以用什么材料、结果长什么样。
+- **Source（来源）**：你要 AI 依照的原文、图片或材料。最后要回来对照它，不能只相信 AI 的记忆。
+- **Private Data（私人数据）**：不该随便交给别人的数据，例如密码、身份证号、未公开公司文件或他人的个人信息。
+- **Hallucination（幻觉）**：AI 不知道答案时，仍可能写出一段很像真的内容。句子好看不代表事实存在。
+- **Human Review（人工审查）**：由人把草稿和 Source 一项一项比对，修正后才决定是否使用。
+- **App／Connector（服务连接器）**：聊天服务通往 Gmail、Drive 或其他服务的一扇门。它能做什么，取决于产品和你给的权限。
+- **CLI Agent（命令行 Agent）**：在终端里工作的助手。它可能读写文件或执行命令，所以动手前要先看计划与 diff。
+- **Local LLM／Runtime（本地模型／运行环境）**：让模型在自己的电脑上运行的软件。Runtime 负责运行模型，不等于聊天 App，也不等于 CLI Agent。
+- **Approval Gate（人工批准关卡）**：真正寄信、改文件或执行高影响动作前，先停下来让人确认。
+
+<!-- connector-safety:start -->
+**连接账号前，先问四件事：**
+
+1. **读什么？** 只开放这次任务需要的数据。
+2. **送去哪？** 先看哪些服务会收到数据。
+3. **能改什么？** 寄信、改文件或付款前，保留 **Approval Gate**。
+4. **怎么收回？** 找到停止任务、撤销连接与删除已存数据的方法。
+<!-- connector-safety:end -->
+
+## 🛠 第一个练习：把虚构消息变成可核对的提醒
+
+这题只用**虚构**材料。把下面整段直接贴到你正在使用的聊天工具：
+
+```text
+来源消息：
+「小安说星期五前会把海报草稿交给小美。活动日期是 9 月 12 日。消息没有写交付时间。」
+
+请帮我写一段简短提醒。只能使用来源消息里的事实，不要猜。
+请输出：
+1. Draft
+2. Facts copied
+3. Needs confirmation
+
+不要替我发送消息。
 ```
-Tier 0：网页 / 手机 App（推荐从这里开始）
-   ↓
-Tier 1：Desktop App（要处理本地文件再升级）
-   ↓
-Tier 2：CLI Agent（愿意学一点命令行，能自动化日常流程）
-   ↓
-Tier 3：本地 LLM（隐私敏感、API 费用敏感、想 offline）
-```
 
-**多数人停在 Tier 0 / Tier 1 就够用了**——Tier 2-3 是给有特殊需求或想学的人。
+完成后，自己做三个检查：
 
----
+1. `Facts copied` 能不能逐句在 Source 找到？
+2. 没有写出的交付时间，有没有放进 `Needs confirmation`？
+3. 工具有没有只生成 Draft，而没有自行发送？
 
-## 🎯 精选 Projects
+<a id="起步你应该从哪一层进入"></a>
+<a id="给日常用户的层级建议"></a>
+## 🚪 按工作选四扇门
 
-### Tier 0 — 网页 / 手机 App ⭐ 入门
+**这四扇门不是等级。需要哪一扇才开哪一扇。** 多数单次任务只要第一扇；不是工具越多，结果就越好。
 
-#### [Claude.ai](https://claude.ai) ⭐⭐⭐⭐⭐
-Anthropic 官方界面。长文章、深度讨论、复杂问题很适合用——回答风格较收敛、不太瞎掰。
+<div class="reader-route-table" role="region" tabindex="0" aria-label="聊天与连接器入口比较">
+<table align="center">
+  <thead><tr><th>入口</th><th>五岁也懂的说法</th><th>适合什么</th><th>动手前先做什么</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Chat surface</strong></td><td>打开一个对话框，请它先写草稿</td><td>写信、解释文章、整理公开信息</td><td>移除 Private Data；准备可核对的 Source</td></tr>
+    <tr><td><strong>App／Connector</strong></td><td>帮聊天工具开一扇通往其他服务的门</td><td>搜索已授权的邮件、文件或日历</td><td>看清读取与写入权限；写入动作保留人工确认</td></tr>
+  </tbody>
+</table>
+</div>
 
-#### [ChatGPT](https://chatgpt.com) ⭐⭐⭐⭐⭐
-OpenAI 官方界面。生态最广（GPTs、Custom Instructions、Voice mode）。一般用途的标准选择。
+<a id="tier-2--cli-agent愿意学命令行的进阶用户"></a>
+<div class="reader-route-table" role="region" tabindex="0" aria-label="CLI 与本地模型入口比较">
+<table align="center">
+  <thead><tr><th>入口</th><th>五岁也懂的说法</th><th>适合什么</th><th>动手前先做什么</th></tr></thead>
+  <tbody>
+    <tr><td><strong>CLI Agent</strong></td><td>在终端里工作的助手</td><td>重复整理文件或执行多步骤任务</td><td>限定文件夹，先看 preview／dry-run、command 与 diff，再批准</td></tr>
+    <tr><td><strong>Local LLM／Runtime</strong></td><td>模型在自己的电脑里运行</td><td>离线实验，或不想把指定数据交给云端模型</td><td>确认选的是 local model；cloud model、web search 或云端功能仍会联网</td></tr>
+  </tbody>
+</table>
+</div>
 
-#### [Gemini](https://gemini.google.com) ⭐⭐⭐⭐
-Google 出品。长 context（一次能读很长文件、约一本厚书的量）特别适合丢整本 PDF 进去问问题；仍要自己检查引用与摘要是否正确。集成 Google 服务（Gmail、Docs）。
+如果你只想聊天，不需要安装 CLI Agent 或本地 Runtime。想学命令行时再去 [Track A 第一站](../tracks/cli/A1-cli-intro.zh-Hans.md)；想了解模型时再去 [Stage 1](../stages/01-llm-basics.zh-Hans.md)。
 
-#### [Perplexity](https://perplexity.ai) ⭐⭐⭐⭐
-搜索引擎 × LLM——每个答案都附引用来源。比 ChatGPT 适合“需要查最新信息”的场景。
+## 🧑 个人 Agent：先说明目标与边界
 
----
+<small>个人 Agent 产品查核：2026-10-02 UTC；新增与复核：2026-10-16 UTC。</small>
 
-### Tier 1 — Desktop App
+**个人 Agent（Personal Agent）** 是能跨工具完成多步骤工作的助手。你先说明目标，它先查资料、写草稿，再拿回来请你确认。这类产品把模型、工具与权限放在一起。产品名称不是底层模型名称，也不是新的升级等级。
 
-#### [Claude Desktop](https://claude.ai/download) ⭐⭐⭐⭐⭐
-比网页版多了：拖文件进去、本地文件读取、保留长期对话脉络。**也是进入 AI 工具整合生态（MCP）的入口**——可以接 Slack / Gmail / 日历，让你在 Claude 里直接操作这些服务。
+这里也纳入消息式个人代理：看它是否保留个人情境、连接日常工具并持续跟进。下表加入初创公司出身的 Instinct、Tab、Tomo 与 Poke。Poke 已加入 Cognition，不再列为独立团队。聊天陪伴、单一提醒工具与企业工作流平台不一定符合这个范围。可用性与隐私细节见下方“账号、数据、权限与费用”。
 
-#### [ChatGPT Desktop](https://chatgpt.com/download/) ⭐⭐⭐⭐
-ChatGPT 桌面版。可以对屏幕截图问问题、语音对话、跟其他 App 集成。
+第一次仍用上面的虚构消息，先不要连接账号。需要跨工具时，再限定它能读取什么、能修改什么，以及何时必须停下来请你批准。发出、发布、删除文件或付款前保留 **Approval Gate**。“持续工作”不代表可以跳过人工检查。
 
----
+**Claude Duet** 会在后台接着做事。台湾等支持地区的 Pro、Max、Ultra 和已启用功能的 Team 可用。撤销 App 连接后，**记忆不会自动删除**。先用虚构数据做一次，再决定要连接哪些账号。([资格与数据限制](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet))
 
-### Tier 2 — CLI Agent（愿意学命令行的进阶用户）
+<a id="必修阅读"></a>
+## 📖 必读
 
-> 这些工具虽然定位给开发者，但**日常用户也能用**——例如批量重命名文件、整理下载文件夹、自动写每周回顾、把 PDF 摘要存成 Markdown。
->
-> 想看详细比较？见 [`resources/cli-agents-guide.zh-Hans.md`](../resources/cli-agents-guide.zh-Hans.md)（8 个主流 CLI agent 并列、依 use case 推荐、常见坑、实用搭配）。
->
-> 想要 step-by-step 上手？见 [`tracks/cli/A1-cli-intro.zh-Hans.md`](../tracks/cli/A1-cli-intro.zh-Hans.md)（Track A 第一站，从安装到第一个任务）。
->
-> 想把 CLI agent 接到你的 Notion / Obsidian / Excel / Google 文件等日常工具？见 [`resources/mcp-skills-catalog.zh-Hans.md`](../resources/mcp-skills-catalog.zh-Hans.md)（按分类整理 81+ 个 MCP server / Skill）。
+先读这六个短入口；它们分别回答“怎么问、能接什么、数据会去哪里”：
 
-#### [anthropics/claude-code](https://github.com/anthropics/claude-code) ⭐⭐⭐⭐⭐
-★ 138k+ — Anthropic 官方的 CLI agent。能读写文件、执行指令、做多步骤任务。**日常用户最容易上手的 CLI 工具**。
+1. [OpenAI — Prompt engineering best practices for ChatGPT](https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively)：学会把要求与 context 说清楚。
+2. [Anthropic — Get started with Claude](https://support.claude.com/en/articles/8114491-get-started-with-claude)：用一般对话方式开始，再逐步补充限制。
+3. [OpenAI — Apps in ChatGPT](https://help.openai.com/en/articles/11487775-connectors-in)：Apps 的能力会因方案、地区、workspace 与管理员设置而不同。
+4. [Anthropic — When to use desktop and web connectors](https://support.claude.com/en/articles/11725091-when-to-use-desktop-and-web-connectors)：分清 remote connector 与本机 desktop extension。
+5. [Google — Gemini Apps Privacy Hub](https://support.google.com/gemini/answer/13594961?hl=en)：连接数据前先看 activity、人工审查与第三方政策。
+6. [Ollama — FAQ](https://docs.ollama.com/faq)：分清本机运行、cloud model、web search 与 `local-only` 设置。
 
-#### [openai/codex](https://github.com/openai/codex) ⭐⭐⭐⭐⭐
+想系统学习 Prompt、zero-shot、one-shot、few-shot 与查证方法，再进入 [Stage 2 — Prompt Engineering](../stages/02-prompt-engineering.zh-Hans.md)。
 
-| 栏位 | 内容 |
-|---|---|
-| Stars | ★ 115k+ |
-| License | Apache-2.0 |
+<a id="-精选-projects"></a>
+## ⭐ 精选 Projects 与学习资源
 
-**教什么**：OpenAI 出品的终端机 agent——可以在命令行帮你整理文件、批量处理文字、执行多步骤任务；写程序只是其中一种用途。跟 Claude Code 同类，但用的是 OpenAI 的模型。
+星级是教材的编辑推荐度，按初学者价值、文档和安全限制评估。三星是可互相比较的选读示例。评分依官方文档的教学价值，产品未实测。其他资源核查于 `2026-08-29 UTC`，个人 Agent 最初复核于 `2026-10-16 UTC`。
 
-**适合谁**：已经订 ChatGPT Plus / Pro，想在终端机用同一个账号做事的人。
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="资源表（分类、用途与限制）">
+<table align="center">
+  <thead><tr><th scope="col">分类</th><th scope="col">项目／文档</th><th scope="col">评分</th><th scope="col">用途</th><th scope="col">限制</th></tr></thead>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">聊天界面</th><td><div data-field="entry"><strong><a href="https://claude.ai">Claude</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">云端 Chat surface</div><div data-field="use">阅读、写作与反复讨论</div></td><td><div data-field="status">正式可用；商业云服务</div><div data-field="limits">功能依方案与地区；重要内容仍要对照 Source</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://chatgpt.com">ChatGPT</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">云端 Chat surface</div><div data-field="use">一般问答、语音与多种工作入口</div></td><td><div data-field="status">正式可用；商业云服务</div><div data-field="limits">仍会出错；高影响结果要 Human Review</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://gemini.google.com">Gemini</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity">Google 的云端 Chat surface</div><div data-field="use">问答与符合资格的 Google 服务连接</div></td><td><div data-field="status">正式可用；商业云服务</div><div data-field="limits">先看 activity 与人工审查设置，不放机密数据</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://perplexity.ai">Perplexity</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity">带来源入口的云端搜索助手</div><div data-field="use">找候选来源并建立查证起点</div></td><td><div data-field="status">正式可用；商业云服务</div><div data-field="limits">引用不等于内容正确；要逐一打开来源</div></td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="8" align="center" valign="middle" width="80">个人 Agent</th><td><div data-field="entry"><strong><a href="https://learn.chatgpt.com/docs/dots">OpenAI dots</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人 Agent 产品／官方文档</div><div data-field="use">适合谁：想学持续任务与批准边界的日常用户。教什么：先用虚构数据学习目标、工具与批准边界。</div></td><td><div data-field="status">按套餐开放，部分逐步开放；商业云服务</div><div data-field="limits">依方案、年龄、地区与管理员设置；账号可能尚未开放</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">Claude Duet</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人 Agent 产品／官方文档</div><div data-field="use">适合谁：比较持续任务的日常用户。教什么：先限制数据，再批准对外动作。</div></td><td><div data-field="status">台湾等支持地区可用。Pro、Max、Ultra、Team · 商业云服务</div><div data-field="limits">Team 须启用。Enterprise 可申请私测。断开连接后，记忆不会自动删除</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/"><img class="aaz-brand-icon" src="../resources/ui/brands/muse.webp" alt='' width="24" height="24" /> Meta Muse</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人 Agent 产品／官方介绍</div><div data-field="use">适合谁：想练跨 App 草拟的日常用户与小商家。教什么：学跨 App 草拟与行动前人工批准。</div></td><td><div data-field="status">限区可用 · 包含台湾 · 商业云服务</div><div data-field="limits">能连接哪些服务因地区和账号而异。重要对外操作须经批准</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://docs.x.ai/grok-bot/overview"><img class="aaz-brand-icon" src="../resources/ui/brands/grok-bot.png" alt='' width="24" height="24" /> Grok Bot</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">个人 Agent 产品／官方文档</div><div data-field="use">适合谁：想比较持续任务与共享数据的日常用户。教什么：学持续任务与共享电脑的数据边界。</div></td><td><div data-field="status">Grok Bot 1.0 · 按方案开放 · 商业云服务</div><div data-field="limits">同账号的 Bots 共享文件与登录。共享前先查看权限</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://instinct.com/">Instinct</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">消息／通话式个人代理</div><div data-field="use">适合谁：比较生活任务委派的用户。教什么：模型训练与授权范围。</div></td><td><div data-field="status">商业服务；资格须查账号</div><div data-field="limits">18 岁以上；训练退出有例外</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://tab.bot/">Tab</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">消息式个人代理</div><div data-field="use">适合谁：比较跨工具委派的用户。教什么：候补、付款批准与账号密码隔离。</div></td><td><div data-field="status">Private beta；商业服务</div><div data-field="limits">候补不保证开放；付款限部分测试用户</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://www.tomo.ai/about">Tomo</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">Mapo Labs 个人 AI</div><div data-field="use">适合谁：跟进目标与日常安排的用户。教什么：长期情境与群聊数据边界。</div></td><td><div data-field="status">付费方案；商业服务</div><div data-field="limits">授权人员可能审阅对话；群聊涉及他人数据</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://poke.com/">Poke</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐</span></td><td><div data-field="identity">初创公司出身的消息式个人代理</div><div data-field="use">适合谁：比较邮件与日历自动化的用户。教什么：主动提醒、方案及产品归属变化。</div></td><td><div data-field="status">免费／付费方案；已加入 Cognition</div><div data-field="limits">核对用量与额外费用；检查 Maximum Privacy</div></td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">官方入门与安全指南</th><td><div data-field="entry"><strong><a href="https://help.openai.com/en/articles/10032626-how-do-i-prompt-chatgpt-effectively">OpenAI Prompt Guide</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">ChatGPT 官方指南</div><div data-field="use">学清楚、具体与逐步改写 Prompt</div></td><td><div data-field="status">现行；官方指南</div><div data-field="limits">好 Prompt 不能保证正确，仍要查证</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://support.claude.com/en/articles/8114491-get-started-with-claude">Claude Get Started</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">Claude 官方入门</div><div data-field="use">第一次聊天与基本操作</div></td><td><div data-field="status">现行；官方指南</div><div data-field="limits">方案有使用限制；不要假设所有功能都可用</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://help.openai.com/en/articles/11487775-connectors-in">Apps in ChatGPT</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">App／Connector 官方说明</div><div data-field="use">了解搜索、同步与外部 action</div></td><td><div data-field="status">商业；商业云服务</div><div data-field="limits">能力与权限不同；高影响 action 保留人工确认</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemini/answer/13594961?hl=en">Gemini Privacy Hub</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">Gemini 官方隐私指南</div><div data-field="use">连接 Google 或第三方数据前检查设置</div></td><td><div data-field="status">现行；官方隐私指南</div><div data-field="limits">可能处理敏感内容；不要连接不愿交给 reviewer 的机密数据</div></td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">CLI Agent</th><td><div data-field="entry"><strong><a href="https://github.com/anthropics/claude-code">Claude Code</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">Anthropic CLI Agent</div><div data-field="use">在指定工作区读取、修改文件并执行任务</div></td><td><div data-field="status">活跃；商业服务；repo 未标示标准开源许可证</div><div data-field="limits">先设置 permission，批准前先看 command／diff</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/openai/codex">Codex</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">OpenAI coding agent</div><div data-field="use">app／CLI／IDE／cloud 工作</div></td><td><div data-field="status">活跃；repo 代码为 Apache-2.0，app／cloud 依服务条款</div><div data-field="limits">用 approval 限制写文件、命令与外部 action</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/anomalyco/opencode">OpenCode</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">可连接多种 provider 的 coding agent／harness</div><div data-field="use">在终端或 desktop 使用模型做多步骤任务</div></td><td><div data-field="status">活跃；MIT</div><div data-field="limits">provider 仍需账号／API key；用 permission 与 AGENTS.md 限定范围</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity">Google CLI Agent</div><div data-field="use">在终端使用 Gemini 与工具</div></td><td><div data-field="status">活跃；Apache-2.0</div><div data-field="limits">修改前看 diff／command；sandbox 只能降低风险</div></td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="2" align="center" valign="middle" width="80">Local LLM Runtime</th><td><div data-field="entry"><strong><a href="https://github.com/ollama/ollama">Ollama</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="identity">本地模型执行环境</div><div data-field="use">下载并在自己的电脑执行模型</div></td><td><div data-field="status">活跃；MIT</div><div data-field="limits">确认使用 local model；cloud model 与 web search 不是本机推论</div></td></tr>
+    <tr><td><div data-field="entry"><strong><a href="https://lmstudio.ai/">LM Studio</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity">图形化本地模型运行环境</div><div data-field="use">用桌面界面加载已下载模型</div></td><td><div data-field="status">商业；商业桌面应用程序</div><div data-field="limits">本地功能可离线；cloud models、搜索等云功能仍会联网</div></td></tr>
+  </tbody>
+  <tbody>
+    <tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">Prompt 素材</th><td><div data-field="entry"><strong><a href="https://github.com/f/prompts.chat">prompts.chat</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="identity">社群 Prompt 示例库</div><div data-field="use">找句型，再改成自己的任务</div></td><td><div data-field="status">活跃；MIT／CC0</div><div data-field="limits">示例质量不一；不要直接贴 Private Data</div></td></tr>
+  </tbody>
+</table>
+</div>
 
-#### [sst/opencode](https://github.com/sst/opencode) ⭐⭐⭐⭐⭐
+选读 · [QwenPaw](https://github.com/agentscope-ai/QwenPaw) ⭐⭐⭐（Apache-2.0）可把个人 Agent 跑在自己的电脑或服务器上。用虚构的三条待办比一比：同样请它每天整理一份摘要，用本地模型时，哪些数据留在电脑里？改用云模型或连接聊天 App 时，数据会送到哪里？ <small>许可核查 · 2026-12-11 UTC</small>
 
-| 栏位 | 内容 |
-|---|---|
-| Stars | ★ 196k+ |
-| License | MIT |
+<details markdown="1">
+<summary>🔐 账号、数据、权限与费用</summary>
 
-**教什么**：开源版的 coding agent，**不绑定特定 LLM provider**——可以用 Claude、GPT、Gemini、本地 Ollama 任何一个。社群维护、迭代速度快。
+- App／Connector 是否出现，会受**方案、地区、workspace**、设备与管理员设置影响。没有看到功能，不代表你操作错了。
+- 连接前先问：它会读什么？会把什么送给哪个服务？能不能写回？怎么撤销？
+- 搜索和草拟通常是低影响动作；发信、改日历、删除文件或购买是写入动作，必须保留 Approval Gate 与人工确认。
+- 云端产品的免费额度、订阅与 API 费用会变；操作前直接看产品目前显示的方案，不在教材保存固定价格。
+- 不确定能不能上传时，先不要上传。公开可读也不等于你有权把别人的内容交给第三方服务处理。
 
-**适合谁**：想 self-host、不想被 API provider 绑定，或要在多个 LLM 之间切换的人。
+个人 Agent 产品细节（2026-10-16 UTC；文档查核，未实测）：
 
-#### [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli) ⭐⭐⭐⭐
+- [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) 在自己的云电脑工作，沿用 Claude 的记忆、Skills 和连接器，计入套餐用量。台湾等支持地区已免候补。检查它准备对外发送的内容，再决定是否批准。([开放公告](https://claude.com/changelog/claude-duet-out-of-research-preview))
 
-| 栏位 | 内容 |
-|---|---|
-| Stars | ★ 103k+ |
-| License | Apache-2.0 |
+- [OpenAI dots](https://learn.chatgpt.com/docs/dots) 是能在后台继续做事的云端助手。先用虚构数据试一项任务，看看它做了什么，再决定是否让它接触私人数据。Pro 100、Pro 200、Pro 500 适用于支持地区的 18 岁以上用户，包括欧洲经济区、英国和瑞士。Plus 正向同样符合年龄和地区资格的账号逐步开放。工作区另有套餐和管理员设置。 可用性核查：2026-12-03 UTC。
+- [Meta Muse](https://about.fb.com/news/2026/09/introducing-muse-personal-ai-agent/) 可跨 App 工作。台湾于 **2026-12-10** 上线，香港、韩国、新西兰和欧盟也在支持名单。可先请它整理三家餐厅，再由你确认是否订位。Meta 说明发布、发送与花费前须请你批准。Muse 是个人 Agent，Muse Spark 是模型，Muse Code 是在终端工作的编程 Agent。([支持市场及商务连接器](https://www.facebook.com/business/news/more-ways-to-grow-your-small-business-with-muse))
+- [Grok Bot](https://docs.x.ai/grok-bot/overview) 能在云电脑用浏览器、文件与终端工作。同账号的 Bots 共享文件、浏览器会话与 App 登录。[Grok Bot 1.0](https://grok.com/news/grok-bot-1-0) 的 Team、Enterprise 可在 Slack 或 Microsoft Teams 共享 Bot。The X Subscription 的 Premium、Super 和 Ultra 包含 Grok Bot，Grok、Grok Bot 和 Grok Build 共享每周用量。要编程可另看 [Grok Build](https://docs.x.ai/build/overview)。([套餐文档](https://docs.grok.com/x-subscription/grok-bot))
 
-**教什么**：Google 官方的 Gemini CLI agent。把 Gemini 的长 context 跟 Google 生态集成到终端机。
+<small>Claude Duet、Meta Muse、Grok Bot 核查日期 · 2026-12-11 UTC</small>
+- [Instinct](https://instinct.com/)（Spear Street Technology）：通过文字或通话交代生活任务，官方展示购物与订票等用途。[条款](https://instinct.com/terms)要求年满 18 岁；公开入口未列完整价格与地区资格，应以账号当下信息为准。[隐私政策](https://instinct.com/privacy-policy)允许部分数据用于模型训练，提供退出设置但有例外；不要假设每个对外动作都会自动停下来确认。
+- [Tab](https://tab.bot/)（Terrasoft）：在消息里委派工作，保留此前情境，使用自己的电脑、浏览器与已连接账号，也能代打电话。[目前为 private beta](https://tab.bot/terms)，候补不保证开放时间、价格或功能；付款功能只限部分测试用户。[官方安全说明](https://tab.bot/security)要求付款绑定具体交易与批准，密码及卡号走独立流程，不贴在消息里。
+- [Tomo](https://www.tomo.ai/about)（Mapo Labs）：小团队的个人 AI，记住对话情境、主动提醒，并连接邮件与日历，适合比较目标跟进及日常安排。提供付费方案，价格与消息额度可能因用户而异。[隐私政策](https://www.tomo.ai/privacy)说明授权人员可能审阅对话；加入群聊也会处理其他参与者的数据，先确认分享范围。
+- [Poke](https://poke.com/)（The Interaction Company，已[加入 Cognition](https://cognition.com/blog/interaction)）：在消息界面使用个人情境、连接服务与主动提醒，可处理邮件、日历及自动化。[方案](https://poke.com/pricing)有免费与付费层级，用量限制与额外费用要另查。[隐私政策](https://poke.com/privacy)提供 Maximum Privacy 的模型训练排除设置；先看设置再连接私人账号。
 
-**适合谁**：Google 生态的重度用户（Gmail、Drive、Docs）。
+</details>
 
----
+<details markdown="1">
+<summary>🧪 CLI Agent 与本地模型进阶步骤</summary>
 
-### Tier 3 — 本地 LLM（隐私 / 离线 / 省钱）
+CLI Agent 的安全起手式：
 
-#### [Ollama](https://github.com/ollama/ollama) ⭐⭐⭐⭐⭐
-★ 170k+ — 一行指令跑本地 LLM。隐私敏感数据（病历、合约、家人对话）不适合送去云端时用这个。详见 [Stage 1 — Local LLM 执行](../stages/01-llm-basics.zh-Hans.md)。
+1. 在测试文件夹放几个可还原的虚构文件。
+2. 先要求 read-only plan 或 preview／dry-run。
+3. 把可读写范围限制在那个文件夹。
+4. 看清 command 与 diff，再批准小步骤。
+5. 执行后人工检查；不要一开始就让它发信、删除文件、付款、push 或 deploy。
 
-#### [LM Studio](https://lmstudio.ai/)
-非开源但对非开发者最友好——拖拉界面、不用 command line。Mac / Windows / Linux 都有。
+官方边界：
 
----
+- [Gemini CLI tools](https://geminicli.com/docs/reference/tools/) 会在修改工具前显示 action；[sandbox 文件](https://geminicli.com/docs/cli/sandbox/) 也提醒 sandbox 不是零风险保证。
+- [OpenCode permissions](https://opencode.ai/docs/agents/) 可对 edit、bash 与外部文件夹设置 ask／allow／deny；[provider 文件](https://opencode.ai/docs/providers/) 显示模型连接仍需要对应账号、OAuth、API key 或环境设置。
+- Ollama 可以启用 [cloud models](https://docs.ollama.com/cloud)。只要纯本机模式时，依 FAQ 设置 `disable_ollama_cloud` 或 `OLLAMA_NO_CLOUD=1`。
+- LM Studio 的[离线说明](https://lmstudio.ai/docs/app/offline)指出，已下载模型、chat、文件与 local server 可以离线使用；[隐私说明](https://lmstudio.ai/app-privacy)区分本地处理与 cloud models／web search。
 
-### Prompt 素材库
+</details>
 
-#### [f/awesome-chatgpt-prompts](https://github.com/f/awesome-chatgpt-prompts) ⭐⭐⭐⭐
-★ 161k+ — 社群维护的 prompt 大全。“act as 翻译家 / 履历顾问 / 厨师...”几百种角色。**不知道怎么开头时从这里找灵感**。
+<a id="可以建的流程按使用频率"></a>
+<details markdown="1">
+<summary>🧰 更多流程、替代方案与疑难排解</summary>
 
----
+可以慢慢加入的低风险流程：
 
-## 必修阅读
+- **语言练习**：请 AI 扮演对话伙伴；每次只纠正两个错误，最后由你核对教材。
+- **周记草稿**：只用你愿意放进工具的笔记；先列事实，再写摘要。
+- **公开文章摘要**：附上原文，要求每个重点指出 Source 段落；自己打开原文检查。
+- **虚构文件整理**：先在测试文件夹 preview 新文件名，人工批准后才改名。
 
-1. [**Anthropic — How to write effective prompts**](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview) — 不用代码也能读的 prompt 写法
-2. [**OpenAI — Prompting Guide**](https://platform.openai.com/docs/guides/prompt-engineering) — 对称的官方文件
-3. [**ChatGPT 怎么用得最好（中文）**](https://www.runoob.com/) — 各家中文博客的整理（runoob 等等）
+常见问题：
 
-如果有兴趣再深入，看 [Stage 2 — Prompt 设计](../stages/02-prompt-engineering.zh-Hans.md)，那边有正式系统性教学。
+- 回答猜了不存在的数据：缩短任务，明写“不知道就放进 Needs confirmation”。
+- Connector 找不到数据：先检查原服务权限、方案、workspace 管理员与支持的 surface。
+- 本地模型很慢：先换较小模型；不要把“跑得动”误当成“回答一定正确”。
+- 不知道选哪个入口：先用 Chat surface 完成第一题；真的需要读外部服务、改档或离线时再开其他门。
 
-## 可以建的流程（按使用频率）
+</details>
 
-下表 5 条是模板，配合你自己的场景调整：
+<a id="社群备注"></a>
+## ✅ 完成检查与下一站
 
-| 频率 | 流程 | 怎么做（≤ 3 步） | 推荐工具 |
-|---|---|---|---|
-| **每天** | Email 分流 | (1) 早上把待回信件贴进 Claude<br>(2) 请它分类“立即回 / 今天回 / 这周回 / 不用回”<br>(3) 草拟回信让你 review | Claude.ai / ChatGPT |
-| **每天** | 练语言（口说） | (1) 打开 ChatGPT Voice 模式<br>(2) 对话练英 / 日<br>(3) 请它指出语法错误 | ChatGPT Voice / Gemini |
-| **每周** | 周记整理 | (1) 跟 Claude 讲这周做什么<br>(2) 请它整理成周记 + 下周重点<br>(3) 存到 Obsidian / Notion | Claude.ai |
-| **不定期** | 批量整理文件 | (1) Claude Code 进 Downloads 文件夹<br>(2) 按日期 + 主题重命名<br>(3) 自动分到子文件夹 | Claude Code |
-| **隐私场景** | 本地医疗 / 法律 / 财务笔记 | (1) Ollama 跑 qwen2.5:7b<br>(2) 整理个人笔记，数据不送云<br>(3) ⚠️ 保护的是**隐私**，不是**正确性**——具体诊断 / 法律判断 / 投资决策仍需专业人士 | Ollama + qwen2.5 |
+- [ ] 我能说出 Chat surface、App／Connector、CLI Agent 与 Local LLM／Runtime 的差别。
+- [ ] 我知道 AI 会生成 Hallucination，会回到 Source 做 Human Review。
+- [ ] 我不会把 Private Data 直接贴进数据政策不清楚的服务。
+- [ ] 寄出、改档、执行命令或其他高影响动作前，我会保留 Approval Gate。
+- [ ] 我能分清个人 Agent 产品与模型，也会检查可用性及共享数据范围。
 
-> 💡 **新手起手式**：先把“每天 Email 分流”+“练语言”做一个月，习惯 AI 在日常的位置，再加其他流程。
+下一站依你的需要选：
 
-## 给日常用户的层级建议
-
-下表是建议的进阶路径：
-
-| Tier | 工具 | 适合谁 | 学习成本 |
-|---|---|---|---|
-| **Tier 0** | Claude.ai / ChatGPT / Gemini / Perplexity（网页版） | 90% 的场景都在这里——免安装、免付费 | 0（会用浏览器就行） |
-| **Tier 1** | Claude Desktop / ChatGPT Desktop + MCP | 要处理本地文件、保留对话历史、接 Gmail / Notion | 半小时装好 |
-| **Tier 2** | Claude Code / opencode（CLI） | 有重复自动化需求（每天做同样的事 100 次） | 1-2 天上手 |
-| **Tier 3** | Ollama 本地 LLM | 隐私敏感数据不能送云、API 费用敏感、想 offline | 半天设置 |
-
-> **不要被人催着升级**——多数人 Tier 0 就够用了。Tier 2-3 是工具，不是身份地位。
-
-## 社群备注
-
-这条分支也欢迎社群贡献：
-
-- 推荐特定领域的 prompt template（料理、运动、学语言）
-- 中文友善的 chat tools（国产 LLM、本地化 wrapper）
-- 隐私 / 安全相关的最佳实践（什么数据能送 / 不能送）
-
-详见 [CONTRIBUTING.zh-Hans.md](../CONTRIBUTING.zh-Hans.md)。
+- 想把 Prompt 写得更清楚：进入 [Stage 2](../stages/02-prompt-engineering.zh-Hans.md)。
+- 想安全使用 CLI Agent：进入 [Track A1](../tracks/cli/A1-cli-intro.zh-Hans.md)。
+- 想分清 App、Connector、MCP 与自动化：进入 [知识工作者路线](./for-knowledge-worker.zh-Hans.md)。
+- 想协助改善这条路：阅读 [CONTRIBUTING.zh-Hans.md](../CONTRIBUTING.zh-Hans.md)。

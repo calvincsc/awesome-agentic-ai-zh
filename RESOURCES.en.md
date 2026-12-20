@@ -4,102 +4,111 @@
 
 > [← Back to main README](README.en.md)
 
-This file collects: term definitions, daily-tool MCP/Skill highlights, topic-based awesome lists, Chinese-community resources. Pulled out of the main README to keep that page focused.
+## 📌 Choose what you want to do now
 
-> 💡 **Don't know a term?** (LLM, agent, RAG, token, vector DB, …) → [`resources/glossary.en.md`](resources/glossary.en.md) — 30+ common terms with 30–80-word definitions
->
-> 🍳 **Want to build something but don't know where to start?** (writing a Skill / an MCP server / wiring up Word / NotebookLM / Zotero / a local LLM) → [`resources/cookbook.en.md`](resources/cookbook.en.md) — 6 step-by-step recipes, 30-50 minutes each
+You do not need to read the whole list. Pick the task you want to do now:
 
----
+<div align="center" markdown="1" class="reader-table-picker reader-table-picker--task" role="region" tabindex="0" aria-label="Choose resources by need">
 
-## Three core terms: MCP / Skills / Plugins
+| I want to… | Start here |
+|:---|:---|
+| Learn AI agents from the beginning | [Stage 0](stages/00-foundations.en.md)<br>⭐⭐⭐⭐⭐ |
+| Understand how models learn and how they are used | [Model training guide](resources/model-training-guide.en.md)<br>⭐⭐⭐⭐⭐ |
+| Look up an unfamiliar term | [Glossary](resources/glossary.en.md)<br>⭐⭐⭐⭐ |
+| Choose a CLI agent | [CLI Agents Guide](resources/cli-agents-guide.en.md)<br>⭐⭐⭐⭐⭐ |
+| Connect an Agent to external tools | [MCP / Skills Catalog](resources/mcp-skills-catalog.en.md)<br>⭐⭐⭐⭐⭐ |
+| Build a small project step by step | [Cookbook](resources/cookbook.en.md)<br>⭐⭐⭐⭐⭐ |
 
-The README and stages reference these three Claude Code ecosystem terms a lot. Quick definitions:
+</div>
 
-- **MCP (Model Context Protocol)** — Anthropic's open protocol that lets any LLM host (Claude Code, other IDEs, your own agent) talk to any external tool server (filesystem, DB, API, your service) through one interface. Think "USB for LLMs". See [Stage 5.2](stages/05-claude-code-ecosystem.en.md#52--mcp-model-context-protocol--foundation).
-- **Skills** — Claude Code's "behavior bundles". A Skill is a `SKILL.md` describing "in what context, do what, can call which MCP tools". Claude Code auto-discovers them. See [Stage 5.3](stages/05-claude-code-ecosystem.en.md#53--skills-claude-codes-behavior-layer--the-most-critical-layer-of-the-claude-code-ecosystem).
-- **Plugins / Marketplaces** — package Skills, slash commands, hooks, and MCP configs into a distribution unit installable by your team or community. A marketplace is a catalog of plugins. See [Stage 5.4](stages/05-claude-code-ecosystem.en.md#54--plugins--marketplaces).
+<a id="three-core-terms-mcp--skills--plugins"></a>
+## 🧩 Three core terms: MCP, Skill, and Plugin
 
-Hands-on exercises live in [Stage 5](stages/05-claude-code-ecosystem.en.md), with Track A's [A3](tracks/cli/A3-cli-production.en.md) covering production integration.
+**MCP (Model Context Protocol)**: an open protocol that lets AI applications connect to external data and tools through a shared method. What it can do still depends on the server, account permissions, and user approval.
 
----
+**Skill**: a reusable package of instructions that may also include scripts, templates, and references. Different products place and load Skills differently.
 
-## Daily-tool integrations: MCP servers + Skills
+**Plugin**: an installable package provided by a host. It may bundle Skills, commands, hooks, or MCP configuration; Plugins are not part of the MCP specification.
 
-Connect Claude Code (or any other CLI agent) to the apps you already use, without window-hopping. Mature picks below:
+For a hands-on example, go to [Stage 5](stages/05-claude-code-ecosystem.en.md). To separate Apps / Connectors, CLI Agents, and MCP Servers, see the [CLI Agents Guide](resources/cli-agents-guide.en.md).
 
-### Notes / Knowledge Base
+## 📚 Five safe starting points
 
-- [**MarkusPfundstein/mcp-obsidian**](https://github.com/MarkusPfundstein/mcp-obsidian) ★ 4.2k+ — Obsidian REST API plugin lets the LLM read/write your vault
-- [**makenotion/notion-mcp-server**](https://github.com/makenotion/notion-mcp-server) ★ 4.4k+ — Notion **official** MCP, query/create pages, manipulate databases
-- [**PleasePrompto/notebooklm-skill**](https://github.com/PleasePrompto/notebooklm-skill) ★ 7.3k+ — NotebookLM Skill, citation-backed answers from your uploaded docs
-- [**teng-lin/notebooklm-py**](https://github.com/teng-lin/notebooklm-py) ★ 18k+ — unofficial NotebookLM Python API + CLI, plays well with Claude Code / Codex
+Start with official entry points or complete learning materials, then evaluate community projects. These are editorial ratings, not GitHub stars.
 
-### Office Documents (Word / Excel / PowerPoint / PDF)
+<div align="center" markdown="1" class="reader-table-picker reader-table-picker--source" role="region" tabindex="0" aria-label="Choose resources by need">
 
-- [**anthropics/skills**](https://github.com/anthropics/skills) ★ 165k+ — Anthropic **official** Skills with built-in docx / xlsx / pptx / pdf processing
-- [**tfriedel/claude-office-skills**](https://github.com/tfriedel/claude-office-skills) ★ 800 — Office skills with automation workflows on top of the official ones
+| Starting point | Learn first |
+|:---|:---|
+| [Official MCP Registry](https://registry.modelcontextprotocol.io/)<br>⭐⭐⭐⭐⭐ | Find published MCP Servers; still check the maintainer, permissions, and source |
+| [servers](https://github.com/modelcontextprotocol/servers)<br>⭐⭐⭐⭐⭐ | See educational reference implementations; they are not a production recommendation |
+| [skills](https://github.com/anthropics/skills)<br>⭐⭐⭐⭐⭐ | See how Agent Skill folders, instructions, and resources fit together |
+| [github-mcp-server](https://github.com/github/github-mcp-server)<br>⭐⭐⭐⭐⭐ | Learn OAuth, tool groups, and repository permissions from an official implementation |
+| [hello-agents](https://github.com/datawhalechina/hello-agents)<br>⭐⭐⭐⭐⭐ | Learn Agent principles and implementation through a Chinese-language course |
 
-### Google Workspace (Gmail / Docs / Drive / Calendar)
+</div>
 
-- [**taylorwilsdon/google_workspace_mcp**](https://github.com/taylorwilsdon/google_workspace_mcp) ★ 2.9k+ — full Workspace stack (Gmail, Calendar, Docs, Sheets, Slides, Drive) in one server
+> ⚠️ **Start with fewer keys**: an MCP Server may read, create, send, or delete real data. Begin with read-only access, least privilege, and a test workspace; keep **Human Approval** before write, send, or delete actions.
 
-### Dev Collaboration
+<a id="daily-tool-integrations"></a>
+<a id="daily-tool-integrations-mcp-servers--skills"></a>
+## 🔌 Common integration groups
 
-- [**github/github-mcp-server**](https://github.com/github/github-mcp-server) ★ 31k+ — GitHub **official** MCP for issues / PRs / repos
-- [**atlassian/atlassian-mcp-server**](https://github.com/atlassian/atlassian-mcp-server) ★ 908 — Atlassian **official** Remote MCP (Jira, Confluence)
-- [**jerhadf/linear-mcp-server**](https://github.com/jerhadf/linear-mcp-server) ★ 340+ — Linear MCP
-- [**korotovsky/slack-mcp-server**](https://github.com/korotovsky/slack-mcp-server) ★ 1.7k+ — Slack MCP, works without admin permissions
+The table below shows selected projects and official entry points directly. Start with the group you need; only the longer supplemental list is collapsed.
 
-### Research Workflow (by the repo maintainer)
+<div class="reader-resource-catalog" role="region" tabindex="0" aria-label="Selected resources table">
+<table align="center">
+<thead><tr><th scope="col">Group</th><th scope="col">Project / document</th><th scope="col">Rating</th><th scope="col">Use</th><th scope="col">Limits</th></tr></thead>
+<tbody>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Notes / Knowledge Bases</th><td><div data-field="entry"><strong><a href="https://developers.notion.com/guides/mcp/overview">Notion MCP</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Search, create, and update Notion content</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Official hosted MCP; user OAuth required and permissions follow the signed-in user</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/MarkusPfundstein/mcp-obsidian">mcp-obsidian</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Read and write an Obsidian vault</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Community project; grant only the vault and write scope needed</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://support.google.com/gemininotebook/answer/16164461">Gemini Notebook (formerly NotebookLM)</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Summarize and ask questions about your own sources</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Google service; availability varies by region, account, and feature</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/teng-lin/notebooklm-py">notebooklm-py</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Operate Gemini Notebook through Python / CLI</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Unofficial interface; Google changes may break it</div></td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="3" align="center" valign="middle" width="80">Office Documents</th><td><div data-field="entry"><strong><a href="https://github.com/anthropics/skills">skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Read Agent Skill examples and document workflows</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Official examples; built-in Skills vary by Claude surface</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/tfriedel/claude-office-skills">claude-office-skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Extend Office document automation workflows</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Community Skills; back up files and verify outputs</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://developers.google.com/workspace/guides/configure-mcp-servers">Google Workspace MCP</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Connect Gmail, Drive, Docs, Sheets, Slides, Calendar, and Chat</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Official <strong>Developer Preview</strong>; each product has a dedicated server, with OAuth 2.0 and user / organization governance</div></td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Dev teamwork</th><td><div data-field="entry"><strong><a href="https://github.com/github/github-mcp-server">GitHub MCP Server</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Query and work with issues, PRs, and repositories</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Official MCP; use OAuth or a least-privilege token and approve high-impact writes</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/">Atlassian Rovo MCP</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Search or update Jira, Confluence, and Bitbucket</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Official hosted remote MCP; OAuth 2.1 and signed-in user permissions apply; require human approval before writing real data</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://linear.app/docs/mcp">Linear MCP</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Search and update Linear issues / projects</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Official hosted remote MCP over Streamable HTTP; an official read-only option exists</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://docs.slack.dev/ai/mcp-overview/">Slack MCP</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Search Slack, send messages, and manage canvases</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Official MCP; it is not read-only, so confirm before sending or changing content</div></td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="4" align="center" valign="middle" width="80">Research Workflow</th><td><div data-field="entry"><strong><a href="https://github.com/WenyuChiou/ai-research-skills">ai-research-skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Turn research steps into reusable Skills</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Community project; install only Skills relevant to the current task</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/WenyuChiou/research-hub">research-hub</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Connect Zotero, Obsidian, and research workflows</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Community workspace; check data location, backups, and permissions</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/WenyuChiou/zotero-skills">zotero-skills</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Organize Zotero data with Skills</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Community Skill; back up the library before batch changes</div></td></tr>
+<tr><td><div data-field="entry"><strong><a href="https://github.com/WenyuChiou/codex-delegate">codex-delegate</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Delegate clearly scoped repetitive work to another Agent</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Community tool; lock files, acceptance criteria, and stop conditions first</div></td></tr>
+</tbody>
+<tbody>
+<tr><th scope="rowgroup" rowspan="1" align="center" valign="middle" width="80">Chinese Ecosystem</th><td><div data-field="entry"><strong><a href="https://github.com/leemysw/feishu-docx">feishu-docx</a></strong></div></td><td align="center" valign="middle"><span data-field="rating">⭐⭐⭐⭐</span></td><td><div data-field="use"><strong>Use:</strong> Convert between Feishu (Lark) documents and Markdown</div></td><td><div data-field="limits"><strong>Status / limits:</strong> Community tool; confirm sharing and write permissions</div></td></tr>
+</tbody>
+</table>
+</div>
 
-- [**WenyuChiou/ai-research-skills**](https://github.com/WenyuChiou/ai-research-skills) ★ 222 — 14 research-workflow skills as a 5-plugin marketplace
-- [**WenyuChiou/research-hub**](https://github.com/WenyuChiou/research-hub) ★ 52 — Zotero + Obsidian + NotebookLM integration workspace
-- [**WenyuChiou/zotero-skills**](https://github.com/WenyuChiou/zotero-skills) ★ 50 — Zotero CLI skill
-- [**WenyuChiou/codex-delegate**](https://github.com/WenyuChiou/codex-delegate) ★ 62 [**gemini-delegate-skill**](https://github.com/WenyuChiou/gemini-delegate-skill) ★ 34 (⚠️ archived) — multi-LLM delegation pair (for the Gemini lane, use Gemini CLI directly)
+<a id="research-workflow"></a>
+<a id="research-workflow-by-the-repo-maintainer"></a>
+<a id="topic-awesome-lists"></a>
+<a id="topic-based-awesome-lists"></a>
+<details markdown="1">
+<summary>Expand more lists, courses, and design tools</summary>
 
-### Chinese-language Ecosystem
+- [MCP Registry](https://registry.modelcontextprotocol.io/): the official discovery entry point for published Servers.
+- [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers): browse community Servers by category; review before installing.
+- [hesreallyhim/awesome-claude-code](https://github.com/hesreallyhim/awesome-claude-code): Claude Code community resources.
+- [travisvn/awesome-claude-skills](https://github.com/travisvn/awesome-claude-skills): Agent Skills community list.
+- [Canva MCP](https://www.canva.dev/docs/mcp/): official remote MCP; features, plans, and permissions depend on the account, so no fixed tool count is stated.
+- [Course list](resources/courses.en.md): choose courses by learning goal; a certificate is not a degree.
+- [Agent paradigms](resources/agent-paradigms.en.md): compare common Agent shapes with diagrams.
 
-- [**leemysw/feishu-docx**](https://github.com/leemysw/feishu-docx) ★ 235 — Feishu (Lark) docs / sheet / bitable ↔ Markdown with Claude Skills support
+</details>
 
-> The above is just the highlights. **Full 81+ entry catalog by category** (incl. databases, browser automation, Figma, Excalidraw, Cloudflare, Stripe, academic-writing / multi-LLM delegation, etc.) lives in [`resources/mcp-skills-catalog.en.md`](resources/mcp-skills-catalog.en.md).
+<a id="what-else"></a>
+## ✅ Next stop
 
-> Looking for more MCP server catalogs? See [`wong2/awesome-mcp-servers`](https://github.com/wong2/awesome-mcp-servers) / [`punkpeye/awesome-mcp-servers`](https://github.com/punkpeye/awesome-mcp-servers) (categorized). **Canva** now ships an official MCP ([canva.dev/docs/mcp](https://www.canva.dev/docs/mcp/), endpoint `mcp.canva.com`, ~32 tools, works on any plan, supports Claude / ChatGPT / Cursor / VS Code).
-
----
-
-## Topic-based awesome lists
-
-This repo **doesn't replace** flat awesome lists. When you already know which tool you want, these are more direct:
-
-### MCP-related
-
-- [**modelcontextprotocol/servers**](https://github.com/modelcontextprotocol/servers) — official reference servers (7 today: everything, fetch, filesystem, git, memory, sequentialthinking, time; github and sqlite have moved to `servers-archived`)
-- [**wong2/awesome-mcp-servers**](https://github.com/wong2/awesome-mcp-servers) — community MCP server catalog, by category (150+)
-- [**punkpeye/awesome-mcp-servers**](https://github.com/punkpeye/awesome-mcp-servers) — another MCP server catalog
-
-### Claude Code / Skills / Plugins-related
-
-- [**hesreallyhim/awesome-claude-code**](https://github.com/hesreallyhim/awesome-claude-code) — Claude Code resources (currently restructuring)
-- [**travisvn/awesome-claude-skills**](https://github.com/travisvn/awesome-claude-skills) — Claude Skills catalog
-- [**anthropics/claude-plugins-official**](https://github.com/anthropics/claude-plugins-official) — Anthropic's official plugin marketplace template; start here when packaging your own plugin
-
-### Chinese-speaking community
-
-- [**datawhalechina/hello-agents**](https://github.com/datawhalechina/hello-agents) — Datawhale systematic agent tutorial (zh-Hans)
-- [**WangRongsheng/awesome-LLM-resources**](https://github.com/WangRongsheng/awesome-LLM-resources) — comprehensive zh-Hans LLM resources (8.8k+ stars)
-- [**AiHubCN/Awesome-Chinese-LLM**](https://github.com/AiHubCN/Awesome-Chinese-LLM) — open-source Chinese LLM catalog
-- [**hardness1020/awesome-agent-architecture**](https://github.com/hardness1020/awesome-agent-architecture) — section-by-section teardown of modern agent harnesses (loop engineering, tools, permissions, context, memory, evaluation) studied through systems such as Claude Code and Hermes Agent, with a runnable Python demo per section (trilingual: EN / zh-TW / zh-Hans)
-
-### Online courses / MOOCs (certificate comparison)
-
-- [**resources/courses.en.md**](resources/courses.en.md) — 10 credible, certificate-granting online AI agent courses (EN + ZH), tiered; with an honest "completion certificate ≠ a degree" caveat
-
----
-
-## What else?
-
-- Main README: [README.en.md](README.en.md)
-- Full MCP / Skill catalog: [resources/mcp-skills-catalog.en.md](resources/mcp-skills-catalog.en.md)
-- CLI agent comparison guide: [resources/cli-agents-guide.en.md](resources/cli-agents-guide.en.md)
-- Style guide / contributing: [resources/style-guide.en.md](resources/style-guide.en.md), [CONTRIBUTING.en.md](CONTRIBUTING.en.md)
+- Unclear term: open [`resources/glossary.en.md`](resources/glossary.en.md).
+- Want to build now: open [`resources/cookbook.en.md`](resources/cookbook.en.md).
+- Want to understand training choices: open [`resources/model-training-guide.en.md`](resources/model-training-guide.en.md).
+- Want to contribute or translate: read [`resources/style-guide.en.md`](resources/style-guide.en.md) and [`CONTRIBUTING.en.md`](CONTRIBUTING.en.md).
