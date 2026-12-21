@@ -377,7 +377,7 @@ Pages containing models, prices, context limits, licenses, or lifecycle states r
 
 State only the checked scope and date; do not repeat generic permanence disclaimers. All three locale markers must be identical; `canonical` always points to the Traditional Chinese source page. If an official source does not publish a field, write “not published by the official source” instead of inferring it from a third-party leaderboard. Third-party benchmarks may only teach readers how to run their own evaluation.
 
-**Stage 0 exception**: it may omit `Curated Projects` and `Entry Conditions` because it is a prerequisite gateway. Keep the skip check, four goals, visible core terms, a concept figure and real commit example, one integrated practice, completion check, and all 18 rated resources in that order. Only time, environment and supplementary practice are collapsed.
+**Stage 0 exception**. Use a meeting to introduce AI agents, then explain personal agents as one use. Define prompts, models, tools, memory, permissions and the harness. Draft a report for three meals, keep the original list and check spending against the claim. Go straight to Stage 1. The optional GitHub and Python guides keep the collaboration screenshots, coding exercise and 18 rated resources. Curated Projects and Entry Conditions are optional.
 
 ---
 

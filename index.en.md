@@ -18,29 +18,41 @@ hide:
 
 # The AI Agent learning map
 
-An **AI Agent** is an AI system that can work toward your goal on its own, within the limits you set.
+Learn to use an **AI Agent** or build your own with plain language and short exercises.
 
-Start from scratch and learn to **use an existing AI agent to get work done** or **build your own**.
+See how others solve problems at work or at home with [**open-source projects**](stages/04-agent-frameworks.en.md#-curated-projects) and [**free courses**](resources/courses.en.md).
+
+<div class="aaz-definition-anchor"><a id="-first-what-is-an-ai-agent"></a></div>
+
+## First: what is an AI Agent?
+
+An **AI Agent** works toward your goal in steps. It picks the next step and uses tools as needed. Each result tells it to keep going, try another approach or stop and ask you.
+
+Ask it to find a meeting time. With read-only permission for your calendar, it can list openings but can’t send invitations.
+
+**New here?** [Meet AI agents in Stage 0](stages/00-foundations.en.md){ target="_self" }. Choose A for apps like [Meta Muse](https://muse.ai/) or B to design a workflow.
 
 <div class="aaz-start-actions" markdown="1">
 
-[Do the first exercise](stages/00-foundations.en.md#first-local-exercise){ .aaz-primary }
+[A · Use an agent (no code)](branches/for-everyday-users.en.md#-first-exercise-turn-a-fictional-message-into-a-checkable-reminder){ .aaz-primary }
+[B · Build an agent (Stage 3)](stages/03-tool-use-and-hello-agent.en.md){ .aaz-build }
 [View the map](#course-map)
+[Plan a lesson](resources/study-plan.en.md)
 
 </div>
 </div>
-
-<a id="course-map"></a>
 
 ## Course map
+
+Stages 0–2 cover the basics. Choose A to practice in an app. A1–A3 are optional terminal lessons. You can also [pick a role exercise](#role-exercises).
 
 <div class="aaz-map-foundation" markdown="1">
 
 ### Shared foundations
 
 <ol class="aaz-map-stops" role="list">
-<li><a href="stages/00-foundations.en.md"><span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span><span class="aaz-map-number">0</span> Set up</span></a></li>
-<li><a href="stages/01-llm-basics.en.md"><span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span><span><span class="aaz-map-number">1</span> LLM basics</span></a></li>
+<li><a href="stages/00-foundations.en.md" target="_self"><span class="aaz-glyph aaz-glyph--setup" aria-hidden="true"></span><span><span class="aaz-map-number">0</span> Meet AI agents</span></a></li>
+<li><a href="stages/01-llm-basics.en.md"><span class="aaz-glyph aaz-glyph--model" aria-hidden="true"></span><span><span class="aaz-map-number">1</span> Language models</span></a></li>
 <li><a href="stages/02-prompt-engineering.en.md"><span class="aaz-glyph aaz-glyph--prompt" aria-hidden="true"></span><span><span class="aaz-map-number">2</span> Prompts</span></a></li>
 </ol>
 
@@ -51,7 +63,7 @@ Start from scratch and learn to **use an existing AI agent to get work done** or
 ## Pick a learning track
 
 <div class="aaz-map-lane aaz-map-lane-a">
-<a href="branches/for-everyday-users.en.md#-personal-agents-define-the-goal-and-boundaries-first" class="aaz-map-track">
+<a href="branches/for-everyday-users.en.md#reminder-practice" class="aaz-map-track">
   <span class="aaz-map-letter">Track A</span>
   <strong>Use an existing agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
@@ -61,11 +73,11 @@ Start from scratch and learn to **use an existing AI agent to get work done** or
 <li><a href="tracks/cli/A2-cli-workflow.en.md" aria-label="A2 · Build a reusable workflow"><span class="aaz-glyph aaz-glyph--workflow" aria-hidden="true"></span><span>A2</span></a></li>
 <li><a href="stages/05-claude-code-ecosystem.en.md" class="aaz-map-shared" aria-label="5 · Claude Code ecosystem · Shared stop"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
 <li><a href="tracks/cli/A3-cli-production.en.md" aria-label="A3 · Connect it to real work"><span class="aaz-glyph aaz-glyph--integrate" aria-hidden="true"></span><span>A3</span></a></li>
-<li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-shared" aria-label="8 · Agent interfaces · Shared stop"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
+<li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-shared aaz-map-reading" aria-label="8 · Agent interfaces · Optional on Track A"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
 </ol>
 </div>
 <div class="aaz-map-lane aaz-map-lane-b">
-<a href="stages/01-llm-basics.en.md" class="aaz-map-track">
+<a href="stages/03-tool-use-and-hello-agent.en.md" class="aaz-map-track">
   <span class="aaz-map-letter">Track B</span>
   <strong>Build your own agent</strong>
   <span class="aaz-map-arrow" aria-hidden="true">→</span>
@@ -73,25 +85,41 @@ Start from scratch and learn to **use an existing AI agent to get work done** or
 <ol class="aaz-map-stops" role="list">
 <li><a href="stages/03-tool-use-and-hello-agent.en.md" aria-label="3 · Tool Use &amp; Your First Agent Loop"><span class="aaz-glyph aaz-glyph--tools" aria-hidden="true"></span><span>3</span></a></li>
 <li><a href="stages/04-agent-frameworks.en.md" aria-label="4 · Workflow Graphs &amp; Agent Frameworks"><span class="aaz-glyph aaz-glyph--branches" aria-hidden="true"></span><span>4</span></a></li>
-<li><a href="stages/05-claude-code-ecosystem.en.md" class="aaz-map-shared" aria-label="5 · Claude Code ecosystem · Shared stop"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
+<li><a href="stages/05-claude-code-ecosystem.en.md#track-b-start" class="aaz-map-shared" aria-label="5 · Claude Code ecosystem · Shared stop"><span class="aaz-glyph aaz-glyph--ecosystem" aria-hidden="true"></span><span>5</span></a></li>
 <li><a href="stages/06-memory-rag.en.md" aria-label="6 · Memory and document retrieval"><span class="aaz-glyph aaz-glyph--memory" aria-hidden="true"></span><span>6</span></a></li>
 <li><a href="stages/07-multi-agent-production.en.md" aria-label="7 · Agent Production Engineering"><span class="aaz-glyph aaz-glyph--launch" aria-hidden="true"></span><span>7</span></a></li>
 <li><a href="stages/07.5-advanced-agentic-concepts.en.md" class="aaz-map-reading" aria-label="7.5 · Advanced concepts (optional) · Advanced reading"><span class="aaz-glyph aaz-glyph--reading" aria-hidden="true"></span><span>7.5</span></a></li>
-<li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-shared" aria-label="8 · Agent interfaces · Shared stop"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
+<li><a href="stages/08-agent-interfaces.en.md" class="aaz-map-shared" aria-label="8 · Agent interfaces · Track B core"><span class="aaz-glyph aaz-glyph--interface" aria-hidden="true"></span><span>8</span></a></li>
 </ol>
 </div>
 
 </div>
 
-Stage 8 is recommended after A3. You can start the Track A capstone after A3. Stage 7.5 is advanced reading and is required for the Track B capstone. [See the capstone requirements](CAPSTONE.en.md)
+[Try a meal expense report](stages/00-foundations.en.md#expense-practice){ target="_self" }　Give the agent three meal costs. Check what you spent and what you can claim.
+
+**An app is enough for Track A.** A friend says “Poster due by Friday.” [Check the draft reminder](branches/for-everyday-users.en.md#reminder-practice). Does it flag the missing time? Is it unsent?
+
+[Review calendar permissions](branches/for-everyday-users.en.md#agent-permissions), then [try one rule on two notices](tracks/cli/A2-cli-workflow.en.md#cli-5). If your app supports scheduling, try [recurring quote checks](examples/capstone/quotation-review/README.en.md#which-update-deserves-your-attention).
+
+Try A1 if you want to edit files with terminal commands.
+
+**New to coding?** [Meet the tools](resources/first-python.en.md#developer-tools){ target="_self" }, then [run the Python example](resources/first-python.en.md#first-local-exercise){ target="_self" }.
+
+**Choose one track for your capstone.**
+
+[Track A · Use an assistant to compare quotes](CAPSTONE.en.md#track-a-project) after checking a reminder in the app. For the terminal path, pass the shared foundations, A1, A2, core Stage 5 and A3 checks first. Stage 8 is optional.
+
+[Track B · Build a quote comparison tool](CAPSTONE.en.md#track-b-project) after the core lessons from Stage 0 through Stage 8. Stage 7.5 is optional.
 
 [View the full illustration](resources/diagrams/banner.en.png)
 
 </div>
 
+<a id="role-exercises"></a>
+
 ## What would you like to try first?
 
-Pick one exercise. You can start before Stage 8.
+Try a task from your own work at any point.
 
 <div class="aaz-role-links">
 <ul role="list">
@@ -118,81 +146,84 @@ Pick one exercise. You can start before Stage 8.
 </ul>
 </div>
 
-Check the AI’s work before you use it.
+Compare the answer with the source. For example, if the meeting notes don’t say who owns a task, the assistant shouldn’t assign it to anyone.
 
-<div class="aaz-definition-anchor"><a id="-first-what-is-an-ai-agent"></a></div>
 
-## First: what is an AI Agent?
+<a id="stage-0-through-stage-8-plus-the-stage-75-reading-stop"></a>
 
-An **AI Agent** is an AI system that can decide what to do next and take action toward a person's goal. Once given a goal, it reads the current situation, uses tools when needed, then continues, corrects course, stops, or hands control back based on the result. It can do work automatically on a person's behalf, but only within clear rules and permissions.
+## What will you do in Stages 0–8?
 
-## Stage 0 through Stage 8, plus the Stage 7.5 reading stop
-
-Both tracks use Stages 5 and 8. Stage 7.5 is optional advanced reading.
+Learn to check information before connecting tools. Both tracks use Stage 5. On B, you can go straight from Stage 7 to Stage 8.
 
 <ul class="aaz-route-list aaz-catalog" role="list">
-<li><a href="stages/00-foundations.en.md" class="aaz-route-link">
+<li><a href="stages/00-foundations.en.md" target="_self" class="aaz-route-link">
     <span class="aaz-route-label">Stage 0</span>
-    <span class="aaz-route-title">Foundations</span>
-    <span class="aaz-route-result">Read data with Python and save your work with Git.</span>
+    <span class="aaz-route-title">Meet AI agents</span>
+    <span class="aaz-route-result">Is a personal agent an AI agent? Explore common uses and see how models and tools work together.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/01-llm-basics.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 1</span>
-    <span class="aaz-route-title">LLM basics</span>
-    <span class="aaz-route-result">Understand language models and pick one to practice with.</span>
+    <span class="aaz-route-title">Language models</span>
+    <span class="aaz-route-result">What’s the “brain” of an AI agent? See what a model can learn from messages and what it still needs to ask.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/02-prompt-engineering.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 2</span>
-    <span class="aaz-route-title">Prompt design</span>
-    <span class="aaz-route-result">Describe what you want so the model can follow it.</span>
+    <span class="aaz-route-title">Writing prompts</span>
+    <span class="aaz-route-result">How do I explain what I need? Ask for a one-line draft about the meeting. Specify what to use and how to reply.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 
 <li><a href="stages/03-tool-use-and-hello-agent.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 3</span>
     <span class="aaz-route-title">Tool Use &amp; Your First Agent Loop</span>
-    <span class="aaz-route-result">Build an AI helper that picks a tool and checks the result.</span>
+    <span class="aaz-route-result">Check the city and units against a practice response of 26°C.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/04-agent-frameworks.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 4</span>
     <span class="aaz-route-title">Workflow Graphs &amp; Agent Frameworks</span>
-    <span class="aaz-route-result">Send the program down different paths in different situations.</span>
+    <span class="aaz-route-result">Plan when to look up facts, draft and wait for approval.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/05-claude-code-ecosystem.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 5</span>
-    <span class="aaz-route-title">Claude Code ecosystem</span>
-    <span class="aaz-route-result">Build a workflow with tools, skills, and delegated tasks.</span>
+    <span class="aaz-route-title">Tools, rules and teamwork</span>
+    <span class="aaz-route-result">A uses 5.1–5.4 to save a checklist. B uses 5.5–5.7 to split up research for a travel guide.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/06-memory-rag.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 6</span>
-    <span class="aaz-route-title">Memory and document retrieval</span>
-    <span class="aaz-route-result">Help your agent find documents and remember useful information.</span>
+    <span class="aaz-route-title">Look up facts and remember preferences</span>
+    <span class="aaz-route-result">Answer from a notice. Ask before saving preferences.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07-multi-agent-production.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 7</span>
     <span class="aaz-route-title">Agent Production Engineering</span>
-    <span class="aaz-route-result">Test the agent, understand errors, and stop or resume runs safely.</span>
+    <span class="aaz-route-result">Test results, trace errors, ask for approval and resume.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/07.5-advanced-agentic-concepts.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 7.5</span>
-    <span class="aaz-route-title">Advanced concepts (optional)</span>
-    <span class="aaz-route-result">Decide when your agent needs a more advanced design.</span>
+    <span class="aaz-route-title">Advanced design (optional)</span>
+    <span class="aaz-route-result">Compare errors, time and cost before and after a change.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 <li><a href="stages/08-agent-interfaces.en.md" class="aaz-route-link">
     <span class="aaz-route-label">Stage 8</span>
-    <span class="aaz-route-title">Agent interfaces</span>
-    <span class="aaz-route-result">Choose how people will use your agent.</span>
+    <span class="aaz-route-title">Use a browser or desktop</span>
+    <span class="aaz-route-result">Limit pages and actions. Verify the results in the log.</span>
     <span class="aaz-route-arrow" aria-hidden="true">→</span>
   </a></li>
 </ul>
+
+## Learning resources
+
+Read the learning goal. Try the example. Change one thing and try again.
+
+Look up a term in the [glossary](resources/glossary.en.md), explore [open-source projects in Stage 4](stages/04-agent-frameworks.en.md#-curated-projects) or try a [free course](resources/courses.en.md).
 
 ## AI tools and model providers
 
@@ -202,7 +233,7 @@ Both tracks use Stages 5 and 8. Stage 7.5 is optional advanced reading.
 <li><a href="https://openai.com/codex/"><picture class="aaz-brand-openai"><source media="(prefers-color-scheme: dark)" srcset="resources/ui/brands/openai-dark.svg"><img class="aaz-brand-icon" src="resources/ui/brands/openai.svg" alt="" width="24" height="24"></picture> <strong>OpenAI</strong></a> · GPT models and Codex.</li>
 <li><a href="https://www.deepseek.com/"><img class="aaz-brand-icon" src="resources/ui/brands/deepseek.svg" alt="" width="24" height="24"> <strong>DeepSeek</strong></a> · Language models via API.</li>
 <li><a href="https://hermes-agent.nousresearch.com/docs/"><img class="aaz-brand-icon" src="resources/ui/brands/hermes-agent.svg" alt="" width="24" height="24"> <strong>Hermes Agent</strong></a> · Local AI assistant.</li>
-<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · Personal agent across apps.</li>
+<li><a href="https://muse.ai/"><img class="aaz-brand-icon" src="resources/ui/brands/muse.webp" alt="" width="24" height="24" /> <strong>Meta Muse</strong></a> · A personal assistant that connects to other apps.</li>
 <li><a href="https://grok.com/product/bot"><img class="aaz-brand-icon" src="resources/ui/brands/grok-bot.png" alt="" width="24" height="24" /> <strong>Grok Bot</strong></a> · Agent for multi-step work.</li>
 </ul>
 

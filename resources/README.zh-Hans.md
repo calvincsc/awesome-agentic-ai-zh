@@ -4,9 +4,11 @@
   <a href="./README.md">繁體中文</a> | <strong>简体中文</strong> | <a href="./README.en.md">English</a>
 </div>
 
-这里像一个工具柜。你卡住时，只拿现在需要的那张说明卡；**不用从第一份读到最后一份**。
+先想想你卡在哪一步。要安装工具、查名词，还是找个示例跟着做？从下表挑一份需要的指南就好。
 
 ## 🧭 你现在卡在哪里？
+
+需要时再看　[开源项目入门](../resources/github-guide.zh-Hans.md) · [第一次运行 Python 示例](../resources/first-python.zh-Hans.md)
 
 <div class="reader-route-table" role="region" tabindex="0" aria-label="依需求选择资源">
 <table align="center">
@@ -83,7 +85,7 @@
 
 ## 📚 全部 12 份参考资料
 
-同一类型已经合并在左栏。表格全部保持展开，因为读者要先看见有哪些入口。
+想找课程、项目或工具？先找到想看的分类，再挑一项试试。
 
 <div class="reader-reference-table" role="region" tabindex="0" aria-label="学习资源比较">
 <table align="center">

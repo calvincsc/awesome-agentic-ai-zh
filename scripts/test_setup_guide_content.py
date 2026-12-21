@@ -22,7 +22,7 @@ READMES = {
 }
 FRESHNESS = (
     "<!-- freshness: canonical=resources/setup-guide.md; "
-    "verified_on=2026-08-31; "
+    "verified_on=2026-12-16; "
     "scope=install-paths,api-keys,authentication,provider-entrypoints,project-status; "
     "max_age_days=90 -->"
 )
@@ -134,12 +134,43 @@ def test_seven_secondary_disclosures_are_closed(page: Path) -> None:
 
 
 @pytest.mark.parametrize("locale,page", PAGES.items())
-def test_all_fifteen_published_a_to_e_anchors_remain_exact(
+def test_legacy_chooser_and_all_published_a_to_e_anchors_remain_exact(
     locale: str, page: Path
 ) -> None:
     text = page.read_text(encoding="utf-8")
     explicit = tuple(re.findall(r'^<a id="([^"]+)"></a>$', text, flags=re.MULTILINE))
-    assert explicit == LEGACY_ANCHORS[locale]
+    chooser = {
+        "zh-TW": "-先選一扇門",
+        "en": "-choose-one-door-first",
+        "zh-Hans": "-先选一扇门",
+    }
+    a, b, c, d, e = LEGACY_ANCHORS[locale]
+    assert explicit == (chooser[locale], a, b, "install-python", c, d, e)
+    assert re.search(r'<a id="install-python"></a>\s+## 🛠 B ', text)
+
+
+@pytest.mark.parametrize("page", PAGES.values())
+def test_stage_3_links_to_an_activated_python_with_pip(page: Path) -> None:
+    stage = ROOT / "stages" / page.name.replace("setup-guide", "03-tool-use-and-hello-agent")
+    lesson = _without_details(stage.read_text(encoding="utf-8"))
+    entry = lesson[lesson.index("## 🚪") : lesson.index("## 🧩")]
+    assert f"](../resources/{page.name}#install-python)" in entry
+    assert f"](../resources/{page.name}#stage-3)" in entry
+
+    guide = _without_details(page.read_text(encoding="utf-8"))
+    setup = guide[guide.index("### Stage 3\n") : guide.index("## 🛠 C")]
+    assert "examples/stage-3" in setup
+    create = setup.index("uv venv --python 3.12 --seed .venv")
+    verify = setup.index("python -m pip --version")
+    for activate in (
+        "source .venv/bin/activate",
+        r".\.venv\Scripts\Activate.ps1",
+        r".venv\Scripts\activate.bat",
+    ):
+        assert create < setup.index(activate) < verify
+    fallback = setup[setup.index("activate.bat") : verify]
+    assert "PowerShell" in fallback and "cmd" in fallback
+    assert "Stage 3" in setup[verify:]
 
 
 @pytest.mark.parametrize("page", PAGES.values())
@@ -236,7 +267,7 @@ def test_freshness_config_enrols_setup_guide_fact_pack_and_page() -> None:
     config = yaml.safe_load((ROOT / "scripts/freshness-models.yml").read_text(encoding="utf-8"))
     pack = config["setup_guide_fact_pack"]
     assert pack["canonical"] == "resources/setup-guide.md"
-    assert pack["verified_on"] == "2026-08-31"
+    assert pack["verified_on"] == "2026-12-16"
     assert pack["official_sources"]["devin_desktop"] == "https://devin.ai/desktop"
     assert pack["scope"] == [
         "install-paths",
