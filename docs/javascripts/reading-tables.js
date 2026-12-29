@@ -30,7 +30,13 @@
     }
 
     table.dataset.readingTable = String(labels.length);
-    if (labels.length === 2) return;
+    const model = labels.length === 2 && table.hasAttribute("data-model-family");
+    if (labels.length === 2 && !model) return;
+    // In a rated catalog the linked name already introduces the entry.
+    if (labels.length === 5 && fields.some(([cell, col]) =>
+        col === 2 && /^⭐+$/u.test(cell.textContent.trim()))) {
+      table.dataset.readingCatalog = "";
+    }
     // Explicit roles preserve the table relationships when CSS stacks the rows.
     table.setAttribute("role", "table");
     for (const group of [table.tHead, ...table.tBodies]) {
@@ -40,7 +46,7 @@
     for (const th of headings) th.setAttribute("role", "columnheader");
     for (const [cell, column] of fields) {
       cell.setAttribute("role", cell.tagName === "TH" ? "rowheader" : "cell");
-      if (column === 0) continue;
+      if (column === 0 || model) continue;
       const label = document.createElement("span");
       label.setAttribute("aria-hidden", "true");
       label.dataset.readingLabel = "";
@@ -50,10 +56,19 @@
   }
 
   function prepare() {
+    // Instant navigation can land on a heading before mobile tables reflow.
+    const target = document.querySelector("article.md-typeset :target");
+    const top = target?.getBoundingClientRect().top;
     for (const table of document.querySelectorAll("article.md-typeset table:not([class]):not([data-reading-table])")) {
-      if (!table.hasAttribute("data-model-family") && !table.closest('[class^="reader-"], [class*=" reader-"]')) {
+      // Other reader tables carry their own labels. Picker tables only have headings.
+      const reader = table.closest('[class^="reader-"], [class*=" reader-"]');
+      if (table.hasAttribute("data-model-family") || !reader || reader.matches(".reader-table-picker")) {
         labelRows(table);
       }
+    }
+    if (target && top >= 0 && top < window.innerHeight && window.scrollY > 0) {
+      const shift = target.getBoundingClientRect().top - top;
+      if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: "instant" });
     }
   }
   if (typeof document$ !== "undefined") document$.subscribe(prepare);

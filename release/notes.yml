@@ -1,51 +1,116 @@
 schema_version: 1
-release_version: v2026.12.11
+release_version: v2026.12.28
 changes:
-- id: gpt-63-astra-reference
-  category: model-reference
-  zh-TW: Stage 1 加入 GPT-6.3 Astra 與 API 型號 gpt-6.3-astra。Standard 短上下文每百萬 token 的輸入、快取讀取、輸出費用是 US$8、US$0.40、US$40。長上下文、期間不同的快取寫入、Fast 和 Batch 分開說明。Stage 7 更新 Responses Multi-agent 的 Beta 支援名單。
-  zh-Hans: Stage 1 加入 GPT-6.3 Astra 与 API 型号 gpt-6.3-astra。Standard 短上下文每百万 token 的输入、缓存读取、输出费用是 US$8、US$0.40、US$40。长上下文、不同时长的缓存写入、Fast 和 Batch 分开说明。Stage 7 更新 Responses Multi-agent 的 Beta 支持名单。
-  en: Stage 1 adds GPT-6.3 Astra and its API model ID, gpt-6.3-astra. Standard short-context pricing per million tokens is US$8 input, US$0.40 cached input, and US$40 output. The table separates long-context rates, cache-write durations, Fast, and Batch. Stage 7 updates the Responses Multi-agent beta model list.
+- id: practice-with-ai
+  category: learning
+  zh-TW: >-
+    你可以從番茄炒蛋開始。家裡有蛋，還要買什麼？換成家裡只有番茄，看看助手會不會跟著改清單。下回開新對話，可以帶著題目、原來的情境和筆記接著練。
+  zh-Hans: >-
+    你可以从番茄炒蛋开始。家里有鸡蛋，还要买什么？换成家里只有番茄，看看助手会不会跟着改清单。下次打开新对话，可以带着题目、原来的情境和笔记接着练。
+  en: >-
+    Try making scrambled eggs with tomatoes. If you already have eggs, what do you need to buy? See how the assistant changes the list when you only have tomatoes. You can bring the question, original scenario and notes into a new chat to continue.
   links:
-  - https://developers.openai.com/api/docs/models/gpt-6.3-astra
-  - https://developers.openai.com/api/docs/pricing
-  - https://developers.openai.com/api/docs/guides/responses-multi-agent
-- id: agent-availability-and-models
-  category: model-reference
-  zh-TW: 更新 Meta Muse 在台灣上線、Claude Duet 的開放方案、Grok Bot 1.0，以及 Gemini 企業版 Agent 的分批開放。模型詳表補上 Muse Ember 1.1、MiniMax M4 與 M3.1 Flash、GLM-5.4 API 和 Qwen4-35B-A3B。
-  zh-Hans: 更新 Meta Muse 在台湾上线、Claude Duet 的开放套餐、Grok Bot 1.0，以及 Gemini 企业版 Agent 的分批开放。模型详细表格补上 Muse Ember 1.1、MiniMax M4 和 M3.1 Flash、GLM-5.4 API 与 Qwen4-35B-A3B。
-  en: The guide covers Meta Muse in Taiwan, updated Claude Duet plans, Grok Bot 1.0, and the phased rollout of the Gemini agent for business. The model reference adds Muse Ember 1.1, MiniMax M4 and M3.1 Flash, the GLM-5.4 API, and Qwen4-35B-A3B.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/525
+- id: verify-a-paper
+  category: research
+  zh-TW: >-
+    論文裡的 51.5% 是在算什麼？你可以先用 Crossref 核對篇名、作者和年份，再回到原文看作者怎麼算。手邊沒有 DOI，也可以用 Google Scholar 搜尋篇名和作者。
+  zh-Hans: >-
+    论文里的 51.5% 是在算什么？你可以先用 Crossref 核对标题、作者和年份，再回到原文看作者怎么算。手头没有 DOI，也可以用 Google Scholar 搜索标题和作者。
+  en: >-
+    What does 51.5% measure in the paper? You can check its title, authors and year against Crossref, then see how the authors calculated the figure. Without a DOI, you can search Google Scholar by title and author.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/431
-- id: optional-agent-projects
-  category: resources
-  zh-TW: A2 加入 Elephant–Goldfish，示範用另一個 Agent 檢查設計草稿。日常使用者路線加入 QwenPaw，讓讀者比較雲端與自架 Agent 的資料流向。
-  zh-Hans: A2 加入 Elephant–Goldfish，示范用另一个 Agent 检查设计草稿。日常用户路线加入 QwenPaw，让读者比较云端与自行部署的 Agent 的数据流向。
-  en: A2 adds Elephant–Goldfish as an example of a second Agent reviewing a design draft. The everyday-user path adds QwenPaw so readers can compare where data goes with hosted and self-hosted Agents.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/524
+- id: check-the-tool
+  category: practice
+  zh-TW: >-
+    在 B4，你可以從紀錄看出食譜工具有沒有拒絕讀取日記。這次被擋下來，還不能確定其他工具也會拒絕。讀完共用章節的自我檢查，可以接著讀 B5 或 C4。
+  zh-Hans: >-
+    在 B4，你可以从记录看出食谱工具有没有拒绝读取日记。这次被拦下来，还不能确定其他工具也会拒绝。读完共用章节的自我检查，可以接着读 B5 或 C4。
+  en: >-
+    In B4, the log shows whether the recipe tool refused to read a diary. A blocked request tells you nothing about other tools’ permissions. After the self-check in the shared chapter, you can continue to B5 or C4.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/431
-- id: reading-order-and-practice
-  category: curriculum
-  zh-TW: Stage 1 先用同一個例子講語言模型，再帶到 Agent。入門章節和 A1–A3 說清楚練習順序。Stage 3–8 補清工具互動、記憶、評測、部署與瀏覽器練習的步驟。
-  zh-Hans: Stage 1 先用同一个例子讲语言模型，再带到 Agent。入门章节和 A1–A3 说清楚练习顺序。Stage 3–8 补清工具互动、记忆、评测、部署与浏览器练习的步骤。
-  en: Stage 1 uses one example to teach language models before Agents. The beginner chapters and A1–A3 clarify practice order. Stages 3–8 clarify tool interactions, memory, evaluation, deployment, and browser practice.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/526
+- id: mobile-reading
+  category: reading
+  zh-TW: >-
+    手機上的模型詳表改成上下排列，學習指南也有圖示方便找練習。在結業專題裡，你會比較兩份報價。其中一家便宜 900 元，但只說今天出貨，還不能確定會準時送達。
+  zh-Hans: >-
+    手机上的模型详情表改成上下排列，学习指南也有图标方便找练习。在结业项目里，你会比较两份报价。其中一家便宜 900 元，但只说今天发货，还不能确定会准时送达。
+  en: >-
+    Model details stack vertically on phones, and icons help you find exercises in the study guide. In the capstone, one quote is 900 less than the other, but the supplier only promises to ship today. Will it arrive in time? You still need to check.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/420
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/421
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/422
-- id: current-source-links
-  category: resources
-  zh-TW: 把 BrowseSafe 和 Stage 8 的法院文件換成可直接閱讀的官方來源。環境設定指南更新 Mistral Vibe 的入口。
-  zh-Hans: 把 BrowseSafe 和 Stage 8 的法院文件换成可直接阅读的官方来源。环境配置指南更新 Mistral Vibe 的入口。
-  en: BrowseSafe and the Stage 8 court document now link directly to official sources. The setup guide uses the current Mistral Vibe entry point.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/527
+- id: search-by-language
+  category: search
+  zh-TW: >-
+    在文件站搜尋 Claude，會優先顯示你正在讀的語言。只有找不到結果時，才會列出其他語言的頁面。切換語言也能留在同一章。
+  zh-Hans: >-
+    在文档站搜索 Claude，会优先显示你正在读的语言。只有找不到结果时，才会列出其他语言的页面。切换语言也能留在同一章。
+  en: >-
+    Search the docs for Claude and you’ll see results in the language you’re reading. Other languages appear only if there are no matches in yours. Switching languages keeps you in the same chapter.
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/418
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/423
-- id: tool-scope-and-subagent-checks
-  category: curriculum
-  zh-TW: Heym 練習示範如何限制 MCP 伺服器可用的工具。Stage 5.5 補清 Claude Code 子 Agent 停止時如何識別部分結果。
-  zh-Hans: Heym 练习示范如何限制 MCP 服务器可用的工具。Stage 5.5 补清 Claude Code 子 Agent 停止时如何识别部分结果。
-  en: The Heym walkthrough shows how to limit available MCP tools. Stage 5.5 clarifies how to recognize partial results when a Claude Code subagent stops.
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/513
+- id: share-the-map
+  category: roadmap
+  zh-TW: >-
+    分享網站時，新的預覽圖把三條路線和預估時間放在一起。朋友一眼就能比較 A 用 Personal Agent、B 用 Coding Agent 和 C 自己做 Agent。
+  zh-Hans: >-
+    分享网站时，新的预览图把三条路线和预计时间放在一起。朋友一眼就能比较 A 用 Personal Agent、B 用 Coding Agent 和 C 自己做 Agent。
+  en: >-
+    The new link preview shows all three tracks and their time estimates side by side. Compare using a personal agent (A), using a coding agent (B) and building your own agent (C).
   links:
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/372
-  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/393
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/515
+- id: local-models-and-tools
+  category: projects
+  zh-TW: >-
+    想在 Apple Silicon Mac 跑本機模型，可以參考 Rapid-MLX。想把公開 API 做成命令列工具、Skill 或 MCP 伺服器，可以看 cli-printing-press。新推薦的第三方 GitHub 專案在審查時須有至少 1,000 stars，也要有教學價值。官方文件、標準規格、模型卡和無可替代的原始來源不受星數限制。
+  zh-Hans: >-
+    想在 Apple Silicon Mac 上运行本地模型，可以参考 Rapid-MLX。想把公开 API 做成命令行工具、Skill 或 MCP 服务器，可以看 cli-printing-press。新推荐的第三方 GitHub 项目在审核时须有至少 1,000 stars，也要有教学价值。官方文档、标准规范、模型卡和不可替代的原始来源不受星数限制。
+  en: >-
+    Explore Rapid-MLX to run models locally on an Apple Silicon Mac. See how cli-printing-press turns a public API into a command-line tool, a Skill or an MCP server. New third-party GitHub repositories need at least 1,000 stars at review time and a clear teaching purpose. The star threshold exempts official documentation, standards, model cards and irreplaceable primary sources.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/518
+- id: december-models
+  category: models
+  zh-TW: >-
+    Stage 1 更新了價格和授權資訊。想從固定選項中挑答案，可以看 Gemini Decision 2。想自己跑模型，可以比較 Hy4.1 Flash、GLM-5.4 和 MiniMax M3.1 Flash 的權重與使用條件。騰訊 TokenHub 列出的 Hy4.1 Flash API 型號是 hy4-flash（2026-12-28 UTC 核對）。小米 MiMo 官網仍沒核對到，保留原查核日期。
+  zh-Hans: >-
+    Stage 1 更新了价格和许可信息。想从固定选项中挑答案，可以看 Gemini Decision 2。想自己运行模型，可以比较 Hy4.1 Flash、GLM-5.4 和 MiniMax M3.1 Flash 的权重与使用条件。腾讯 TokenHub 列出的 Hy4.1 Flash API 型号是 hy4-flash（2026-12-28 UTC 核对）。小米 MiMo 官网仍没核对到，保留原核查日期。
+  en: >-
+    Stage 1 updates pricing and licensing. See Gemini Decision 2 for choosing from fixed answers. For self-hosting, compare the weights and terms for Hy4.1 Flash, GLM-5.4 and MiniMax M3.1 Flash. Tencent TokenHub lists hy4-flash as the API ID for Hy4.1 Flash (checked 2026-12-28 UTC). We kept the earlier check date for Xiaomi MiMo because we couldn’t verify its site.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/520
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/525
+  - https://cloud.tencent.com/document/product/1823/130051
+- id: check-from-your-phone
+  category: track-b
+  zh-TW: >-
+    離開座位後，怎麼用手機看工作進度？B5 整理了 Claude Code、Codex 和 Antigravity 的官方步驟，還沒實機測試。遠端連回自己的電腦時，電腦要保持喚醒和連網。看不懂的指令先別核准。
+  zh-Hans: >-
+    离开座位后，怎么用手机看工作进度？B5 整理了 Claude Code、Codex 和 Antigravity 的官方步骤，还没实际测试。远程连回自己的电脑时，电脑要保持唤醒和联网。看不懂的命令先别批准。
+  en: >-
+    Away from your desk? B5 covers the official steps for checking Claude Code, Codex and Antigravity from a phone. We haven’t tested them on a device. Keep the computer you connect to awake and online. Wait to approve a command until you understand it.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/520
+- id: review-agent-work
+  category: review
+  zh-TW: >-
+    助手替你做了哪些決定？B、C 的共用章節整理了一份研究和兩份指南，帶你練習怎麼檢查。Codex CLI 指南說明誰會收到核准請求。C4 介紹 OpenAI Agents API 的 Outcomes，讓你設定評審標準和檢查次數上限。
+  zh-Hans: >-
+    助手替你做了哪些决定？B、C 的共用章节整理了一份研究和两份指南，带你练习怎么检查。Codex CLI 指南说明谁会收到批准请求。C4 介绍 OpenAI Agents API 的 Outcomes，让你设置评审标准和检查次数上限。
+  en: >-
+    What did the agent decide for you? The chapter shared by B and C draws on one study and two guides to show how to check. The Codex CLI guide explains who gets approval requests. C4 covers setting criteria and a limit on checks with Outcomes in the OpenAI Agents API.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/520
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/521
+- id: pages-upload
+  category: docs
+  zh-TW: >-
+    文件站改用 upload-pages-artifact 5.0.1 將網站檔案交給 GitHub Pages 發布。你原本的書籤仍然能用。
+  zh-Hans: >-
+    文档站改用 upload-pages-artifact 5.0.1 将网站文件交给 GitHub Pages 发布。你原来的书签仍然能用。
+  en: >-
+    The docs site now uses upload-pages-artifact 5.0.1 to send the site files to GitHub Pages for publishing. Your bookmarks still work.
+  links:
+  - https://github.com/WenyuChiou/awesome-agentic-ai-zh/pull/491

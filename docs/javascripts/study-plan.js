@@ -18,6 +18,7 @@
       const list = passage?.nextElementSibling;
       return {
         name: title.textContent.trim(),
+        icon: heading.querySelector("img.course-symbol"),
         example: passage?.textContent.trim(),
         steps: list?.matches("ol") ? Array.from(list.children) : [],
       };
@@ -78,7 +79,7 @@
           return [text, ...links].join("\n");
         }),
         "", tutor,
-      ].join("\n");
+      ].join("\n").replace(/\u00a0/g, " ");
       return { heading, prompt };
     }
 
@@ -103,13 +104,15 @@
       const steps = node("ol");
       steps.start = start + 1;
       selected.forEach(step => steps.append(step.cloneNode(true)));
-      output.replaceChildren(node("strong", today.heading), node("p", topic.example), steps);
+      const heading = node("strong", today.heading);
+      if (topic.icon) heading.prepend(topic.icon.cloneNode(true), " ");
+      output.replaceChildren(heading, node("p", topic.example), steps);
       handoff.hidden = !next;
       if (next) {
         resume.textContent = labels.resume.replace("#", after + 1);
         tomorrow.prompt = labels.after.replace("#", after) + "\n" + tomorrow.prompt;
         const later = node("p");
-        later.append(node("strong", labels.next + " · " + stepName(after) + " "), next.textContent.trim());
+        later.append(node("strong", labels.next + " · " + stepName(after) + " "), ...next.cloneNode(true).childNodes);
         output.append(later);
       } else {
         output.append(node("p", labels.finished));

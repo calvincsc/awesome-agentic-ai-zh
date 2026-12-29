@@ -33,6 +33,7 @@ from __future__ import annotations
 import importlib.util
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -57,6 +58,31 @@ def test_course_illustration_preserves_visible_heading_and_old_link() -> None:
         'width="28" height="28" alt=""> Personal Agents\n'
     )
     assert _visible(markdown) == {"personal-agents", "-personal-agents"}
+
+
+def test_link_to_a_heading_github_names_differently_needs_its_own_anchor() -> None:
+    icon = '## <img class="course-symbol" src="x.webp" width="28" height="28" alt=""> License\n'
+    for heading, anchor in ((icon, "license"), ("## \u25b6\ufe0f Run it\n", "-run-it")):
+        assert ca.anchor_exists(heading, anchor)
+        assert ca.named_differently_on_github(heading, anchor)
+        assert not ca.named_differently_on_github(f'<a id="{anchor}"></a>\n{heading}', anchor)
+    assert not ca.named_differently_on_github("## \U0001f9e9 License\n", "-license")
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder).resolve()
+        (root / "README.md").write_text(icon, encoding="utf-8")
+        guide = root / "guide.md"
+        # A link written as HTML, such as a button or a card of the course map, is checked too.
+        for link in ("[License](README.md#license)", '<a class="card" href="README.md#license">License</a>'):
+            guide.write_text(f"{link}\n", encoding="utf-8")
+            assert [message for *_, message in ca.validate_file(guide, root)] == [
+                'README.md needs <a id="license"></a> to work on GitHub'
+            ]
+        guide.write_text('`<a href="#not-a-link">`, <a href="https://example.org/#there">there</a>\n', encoding="utf-8")
+        assert ca.validate_file(guide, root) == []
+        # data-href is a note for a script, not a link.
+        guide.write_text('<a data-href="#not-a-link" href="README.md">home</a>\n', encoding="utf-8")
+        assert ca.validate_file(guide, root) == []
+
 
 def test_explicit_html_anchor_is_a_real_target() -> None:
     assert "cli-8" in _visible('<a id="cli-8"></a>\n')
@@ -87,6 +113,38 @@ def test_explicit_html_anchor_inside_fence_is_not_a_target() -> None:
     assert not ca.anchor_exists(
         '```html\n<a id="phantom"></a>\n```\n', "phantom"
     )
+
+
+def test_link_to_a_missing_file_is_reported() -> None:
+    """ROADMAP.en.md linked to CONTRIBUTORS.en.md, which was never written.
+
+    GitHub answered 404. The site fell back to the canonical page, so nothing
+    else noticed.
+    """
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        (root / "real.md").write_text("# Real\n", encoding="utf-8")
+        (root / "圖 1.png").write_bytes(b"")
+        page = root / "guide.en.md"
+        page.write_text(
+            '[ok](real.md) [ok](./real.md "title") ![ok](%E5%9C%96%201.png)\n'
+            '<a href="real.md">ok</a> <img src="圖 1.png">\n'
+            "[gone](real.en.md) <a href='gone.md?plain=1'>gone</a>\n",
+            encoding="utf-8",
+        )
+        assert [(line, message) for _, line, message in ca.validate_file(page, root)] == [
+            (3, "target file not found: real.en.md"),
+            (3, "target file not found: gone.md?plain=1"),
+        ]
+
+
+def test_only_repo_paths_are_checked_for_missing_files() -> None:
+    content = (
+        "[a](https://example.com/x.md) [b](mailto:a@example.com) [c](/site/root.md)\n"
+        "[d](${CLAUDE_SKILL_DIR}/references/x.md) `[e](not-a-link.md)`\n"
+        "```md\n[f](inside-a-fence.md)\n```\n"
+    )
+    assert ca.missing_link_targets(content, REPO / "page.md") == []
 
 
 def test_info_string_fence_does_not_close_a_block() -> None:
@@ -311,11 +369,11 @@ def test_the_real_file_renders_all_its_headings() -> None:
     repo = Path(__file__).resolve().parent.parent
     base = repo / "examples/stage-4/04-codeact-vs-json-tool"
     expected = {
-        "README.md": ("codeact-vs-json-tool-對照", "兩個-path-觀察重點",
+        "README.md": ("codeact-vs-json-tool-對照", "兩種版本的觀察重點",
                       "常見坑", "想看更聰明的答案"),
-        "README.en.md": ("codeact-vs-json-tool", "what-to-watch-on-each-path",
+        "README.en.md": ("codeact-vs-json-tool", "what-to-watch-in-each-version",
                          "common-pitfalls", "want-smarter-answers"),
-        "README.zh-Hans.md": ("codeact-vs-json-tool-对照", "两个-path-观察重点",
+        "README.zh-Hans.md": ("codeact-vs-json-tool-对照", "两种版本的观察重点",
                               "常见坑", "想看更聪明的答案"),
     }
     for name, headings in expected.items():
@@ -330,6 +388,72 @@ def test_the_real_file_renders_all_its_headings() -> None:
                 f"#95 regression in {name}: {h!r} is swallowed by a code block again. "
                 f"saw {sorted(got)}"
             )
+
+
+def test_nested_quote_markers_may_be_indented() -> None:
+    """Issue #504. Up to three columns may come before EVERY `>`, not just one.
+
+    The gates checked example links inside such a block as if they were live.
+    """
+    import md_fences
+
+    for gap in ("", " ", "  ", "   "):
+        # One column after the first `>` belongs to that marker, the rest is indent.
+        prefix = f"> {gap}> "
+        md = "\n".join([f"{prefix}~~~", f"{prefix}# code", f"{prefix}~~~", "after"])
+        assert md_fences.code_line_flags(md) == [True, True, True, False], repr(prefix)
+        assert md_fences.fence_marker_count(md) == 2, repr(prefix)
+
+    md = "\n".join([">   > ~~~", ">   > ## Hidden", ">   > ~~~", "", "## Visible"])
+    got = _visible(md)
+    assert "visible" in got
+    assert "hidden" not in got
+
+
+def test_four_columns_never_start_a_quote() -> None:
+    """The other half of #504: too much indentation used to hide real prose."""
+    import md_fences
+
+    for line in ("    > ~~~", "\t> ~~~", "  \t> ~~~"):
+        assert md_fences.code_line_flags(f"{line}\n> real") == [False, False], repr(line)
+    # The same bound applies to an inner marker, counted from its own level.
+    for line in (">     > ~~~", ">\t\t> ~~~"):
+        assert md_fences.code_line_flags(f"{line}\n> real") == [False, False], repr(line)
+
+
+def test_tabs_after_a_quote_marker_count_as_columns() -> None:
+    """A tab after `>` gives one column to the marker and keeps the rest."""
+    import md_fences
+
+    assert md_fences.code_line_flags(">\t~~~\n> x\n> ~~~") == [True, True, True]
+    assert md_fences.code_line_flags(">\t> ~~~\n> > x\n> > ~~~") == [True, True, True]
+    # A tab only reaches the next multiple of four, so what comes before it counts.
+    assert md_fences.code_line_flags("> \t~~~\n> x\n> ~~~") == [True, True, True]
+    assert md_fences.code_line_flags(">\t ~~~\n> x\n> ~~~") == [True, True, True]
+    # Two columns left over from the first tab plus four from the second.
+    assert md_fences.code_line_flags(">\t\t~~~\n> real") == [False, False]
+
+
+def test_quoted_fence_keeps_its_own_indentation() -> None:
+    """Indentation past the marker belongs to the fence, so its limit still holds."""
+    import md_fences
+
+    assert md_fences.code_line_flags(">    ~~~\n> x\n>    ~~~\n> after") == [
+        True, True, True, False,
+    ]
+    # Four columns inside the quote: an indented code line, not an opener or a closer.
+    assert md_fences.code_line_flags(">     ~~~\n> real") == [False, False]
+    assert md_fences.code_line_flags("> ~~~\n>     ~~~\n> x\n> ~~~\n> after") == [
+        True, True, True, True, False,
+    ]
+
+
+def test_returning_to_an_outer_quote_ends_the_inner_fence() -> None:
+    import md_fences
+
+    md = "\n".join([">   > ~~~", ">   > x", "> outer prose", "> ~~~", "> y", "> ~~~", "> z"])
+    assert md_fences.code_line_flags(md) == [True, True, False, True, True, True, False]
+    assert md_fences.fence_marker_count(md) == 3
 
 
 def test_marker_count_and_flags_cannot_fork() -> None:
@@ -349,6 +473,7 @@ def test_marker_count_and_flags_cannot_fork() -> None:
         "> ```\n> x\nplain\n",                 # quoted fence, bailed
         "~~~\nx\n```\ny\n~~~\n",               # tilde outer, backtick inside
         "```foo`bar\n\n## Visible\n",          # not a fence at all
+        ">   > ~~~\n>   > x\n>   > ~~~\n",     # indented nested quote (#504)
     ]
     fixtures += [p.read_text(encoding="utf-8") for p in sorted((REPO / "scripts").glob("*.py"))[:3]]
 

@@ -10,14 +10,18 @@ import sys
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 DEFAULT_BASE_PATH = "/awesome-agentic-ai-zh/"
 DEFAULT_SITE_URL = "https://wenyuchiou.github.io/awesome-agentic-ai-zh/"
+# The build moves each translated picture into the folder of its language and gives all three this name.
+SHARE_PICTURE = "resources/ui/social/social-preview.png"
 EXPECTED_ALTERNATES = {"zh-TW", "zh-Hans", "en", "x-default"}
 FORBIDDEN_SCHEMES = {"javascript", "vbscript"}
 IGNORED_TEXT_TAGS = {"code", "pre", "script", "style"}
 LITERAL_EMPHASIS_RE = re.compile(r"\*\*[^*\n]+\*\*")
+# GitHub starts a list right under a paragraph; the site needs a blank line first.
+RUN_TOGETHER_RE = re.compile(r"\n[ \t]*(?:[-+*]|\d{1,2}[.)]|#{1,6}|\|)[ \t]+")
 RAW_DETAILS_MARKDOWN_RE = re.compile(
     r"(?:^|\n)\s*(?:[-+*]\s+\S|\d+[.)]\s+\S|#{1,6}\s+\S|>\s+\S)"
     r"|\[[^\]\n]+\]\([^)\n]+\)"
@@ -34,6 +38,8 @@ class PageData:
     duplicate_url_attributes: list[str] = field(default_factory=list)
     literal_emphasis: list[str] = field(default_factory=list)
     unparsed_details_markdown: list[str] = field(default_factory=list)
+    run_together: list[str] = field(default_factory=list)
+    share_picture: str = ""
 
 
 class PageParser(HTMLParser):
@@ -41,17 +47,22 @@ class PageParser(HTMLParser):
         super().__init__()
         self.data = PageData()
         self._ignored_depth = 0
-        self._details_depth = 0
+        # One entry for each open <details>: did the author write it in Markdown?
+        self._details: list[bool] = []
+        self._paragraph_depth = 0
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in IGNORED_TEXT_TAGS:
             self._ignored_depth += 1
-        if tag == "details":
-            self._details_depth += 1
+        if tag == "p":
+            self._paragraph_depth += 1
         values: dict[str, list[str]] = {}
         for name, value in attrs:
             if value is not None:
                 values.setdefault(name, []).append(value)
+        if tag == "details":
+            # The build folds sections that are already HTML, so a title like "3. Compare" is fine there.
+            self._details.append("aaz-fold" not in " ".join(values.get("class", [])).split())
         if tag == "html":
             self.data.lang = next(iter(values.get("lang", [])), None)
         for key in ("href", "src"):
@@ -59,6 +70,8 @@ class PageParser(HTMLParser):
             self.data.refs.extend(url_values)
             if len(url_values) > 1:
                 self.data.duplicate_url_attributes.append(f"<{tag}> {key}")
+        if tag == "meta" and values.get("property") == ["og:image"]:
+            self.data.share_picture = next(iter(values.get("content", [])), "")
         rel = next(iter(values.get("rel", [])), None)
         if tag == "link" and rel == "alternate":
             hreflang = next(iter(values.get("hreflang", [])), None)
@@ -71,18 +84,22 @@ class PageParser(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag in IGNORED_TEXT_TAGS and self._ignored_depth:
             self._ignored_depth -= 1
-        if tag == "details" and self._details_depth:
-            self._details_depth -= 1
+        if tag == "details" and self._details:
+            self._details.pop()
+        if tag == "p" and self._paragraph_depth:
+            self._paragraph_depth -= 1
 
     def handle_data(self, data: str) -> None:
         if self._ignored_depth:
             return
         snippet = " ".join(data.split())[:180]
-        if self._details_depth and RAW_DETAILS_MARKDOWN_RE.search(data):
+        if any(self._details) and RAW_DETAILS_MARKDOWN_RE.search(data):
             self.data.unparsed_details_markdown.append(snippet)
             return
         if LITERAL_EMPHASIS_RE.search(data):
             self.data.literal_emphasis.append(snippet)
+        if self._paragraph_depth and RUN_TOGETHER_RE.search(data):
+            self.data.run_together.append(snippet)
 
 
 def expected_lang(parts: tuple[str, ...]) -> str:
@@ -93,9 +110,22 @@ def expected_lang(parts: tuple[str, ...]) -> str:
     return "zh-TW"
 
 
+# The build adds <wbr>, these spans and no-break spaces so that a line never ends inside a word.
+# Left in, they cut "**Stage 3 的重點**" into pieces that none of the rules above can match.
+HELPER_SPAN_RE = re.compile(r'<span class="aaz-(?:whole|name|date|code-word|menu-word)">([^<]*)</span>')
+
+
+def without_line_break_helpers(html: str) -> str:
+    html = html.replace("<wbr>", "").replace("\u2060", "").replace("\u00a0", " ")
+    while True:
+        html, found = HELPER_SPAN_RE.subn(r"\1", html)
+        if not found:
+            return html
+
+
 def parse_page(path: Path) -> PageData:
     parser = PageParser()
-    parser.feed(path.read_text(encoding="utf-8"))
+    parser.feed(without_line_break_helpers(path.read_text(encoding="utf-8")))
     return parser.data
 
 
@@ -136,6 +166,26 @@ def local_target(site: Path, page: Path, raw: str, base_path: str) -> Path | Non
     return (page.parent / path).resolve()
 
 
+THEME_SETTINGS_RE = re.compile(r'<script id="__config" type="application/json">(.*?)</script>', re.S)
+
+
+def search_problem(page: Path, lang: str) -> str | None:
+    """Every page starts a search that knows the language of the page."""
+    settings = THEME_SETTINGS_RE.search(page.read_text(encoding="utf-8"))
+    if not settings:
+        return "the settings of the theme are missing, so its search cannot be checked"
+    raw = json.loads(settings[1]).get("search", "")
+    address = urlsplit(raw)
+    asked = parse_qs(address.query)
+    worker = page.parent / address.path
+    if worker.name != "search-one-language.js" or asked.get("language") != [lang]:
+        return f"search is not set to {lang}: {raw!r}"
+    theme = asked.get("theme", [""])[0]
+    if not worker.is_file() or not theme or not (worker.parent / theme).is_file():
+        return f"search cannot start: {raw!r}"
+    return None
+
+
 def target_exists(target: Path) -> bool:
     return (target.exists() and target.is_file()) or (target / "index.html").is_file()
 
@@ -160,6 +210,8 @@ def audit_site(
         wanted_lang = expected_lang(page.relative_to(site).parts)
         if data.lang != wanted_lang:
             problems.append(f"{relative}: html lang={data.lang!r}, expected {wanted_lang!r}")
+        if search := search_problem(page, wanted_lang):
+            problems.append(f"{relative}: {search}")
         for snippet in data.unparsed_details_markdown:
             problems.append(
                 f"{relative}: unparsed Markdown inside <details>: {snippet!r}"
@@ -167,6 +219,11 @@ def audit_site(
         for snippet in data.literal_emphasis:
             problems.append(
                 f"{relative}: visible literal Markdown emphasis: {snippet!r}"
+            )
+        for snippet in data.run_together:
+            problems.append(
+                f"{relative}: a list, heading or table is stuck to the paragraph "
+                f"above it; add a blank line in the source: {snippet!r}"
             )
         for duplicate in data.duplicate_url_attributes:
             problems.append(f"{relative}: duplicate URL attribute on {duplicate}")
@@ -193,6 +250,12 @@ def audit_site(
                     f"{relative}: hreflang {language!r} points to {actual_href!r}, "
                     f"expected {wanted_href!r}"
                 )
+        picture = ("" if wanted_lang == "zh-TW" else wanted_lang + "/") + SHARE_PICTURE
+        wanted_picture = site_url.rstrip("/") + "/" + picture
+        if data.share_picture != wanted_picture:
+            problems.append(f"{relative}: share picture is {data.share_picture!r}, expected {wanted_picture!r}")
+        elif not (site / picture).is_file():
+            problems.append(f"{relative}: share picture is not in the site: {picture}")
         for raw in data.refs:
             scheme = urlsplit(raw).scheme.lower()
             if scheme in FORBIDDEN_SCHEMES:
