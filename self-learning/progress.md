@@ -1,11 +1,11 @@
 # AI 學習進度（由學習 App 同步）
 
-計劃：2026-12-20 至 2027-01-20，AI-103 → AIF-C01。完成 1/25 課。
+計劃：2026-12-20 至 2027-01-20，AI-103 → AIF-C01。完成 2/25 課。
 
 | 日期 | 課 | 狀態 | 最佳分數 | 弱項 |
 |---|---|---|---|---|
 | 2026-12-20 | Lesson 1：AI-103 Domain 1 上半 — 揀 model 同 service | 完成 | 100% | Foundry Tools服務邊界、Vision vs Language、Content Understanding多模態抽取、PII偵測服務配對 |
-| 2026-12-21 | Lesson 2：Domain 1 下半 — Foundry 設定、監控、安全 | 未開始 | — |  |
+| 2026-12-21 | Lesson 2：Domain 1 下半 — Foundry 設定、監控、安全 | 完成 | 100% | CI/CD canary 次序、evaluation gate 批核、dev/prod project 隔離、private endpoint 保安、multi-select 漏選 |
 | 2026-12-22 | Lesson 3：Domain 2 上半 — Generative app 同 RAG | 未開始 | — |  |
 | 2026-12-23 | Lesson 4：Domain 2 下半 — Agents、multi-agent、observability | 未開始 | — |  |
 | 2026-12-24 | W&B AI Engineering: Agents（免費 cert） | 未開始 | — |  |
